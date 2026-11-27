@@ -135,8 +135,18 @@ html[data-inverted] {
 
 /* ── 전환 · 무한 루프 ─────────────────────────────────────── */
 :root {
+  --bar-reveal-scroll: 120svh;   /* 바가 화면을 덮는 데 쓰는 스크롤 길이 */
   --plus-reveal-scroll: 120svh;  /* '+'가 화면을 덮는 데 쓰는 스크롤 길이 */
   --plus-reveal-size: 6vmin;     /* 시작 크기 기준 (scale 0 → 덮을 때까지) */
   --loop-scroll: 150svh;         /* 끝 화면이 붙어 있는 스크롤 길이 */
   --contact-pad-bottom: calc(var(--gutter) * 3.5);
+}
+
+/* ── WE DO ────────────────────────────────────────────────── */
+:root {
+  --fs-wedo: clamp(28px, 0.6rem + 2.6vw, 64px);  /* 키워드 줄 (santalarch 52px @1456) */
+  --wedo-word-gap: 1.2em;
+  --wedo-track-top: 38svh;                       /* 키워드 줄 높이 */
+  --wedo-step-scroll: 70svh;                     /* 키워드 하나가 넘어가는 스크롤 길이 */
+  --wedo-image-ratio: 4 / 5;
 }

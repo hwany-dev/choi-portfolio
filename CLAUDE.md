@@ -164,6 +164,13 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 정렬: `year` 내림차순 → `order` 오름차순.
 - 썸네일 lazy (§6-3). 카드 클릭 → `/works/:id`.
 
+### 4-3b. WORKS 앞뒤 연출 — 가이드 시트 02 (2026-11-27)
+- **바 확장 전환** (`components/transitions/BarReveal`, APPROACH → WORKS): 화면 가운데 얇은 ink 세로 바가 위아래로 길어진 뒤 좌우로 넓어져 화면을 덮고, 가운데 작은 라벨 `Featured / Projects`(전환 중앙 라벨 — 하드코딩 허용)가 나타난다. 뒤쪽 절반은 `works`로 등록해 테마가 미리 어두워진다.
+- **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WE DO`가 일반 스크롤로 지나간 뒤 화면이 붙고, 키워드 줄(Operation / Marketing / Branding / Exhibition / Arts)이 왼쪽으로 흘러가며 col5에 온 키워드만 밝아진다(나머지 0.3). 활성 키워드 아래(col5~6) 사진이 위에서부터 드러나고 왼쪽(col1~2) 설명이 바뀐다. santalarch Services 재현.
+  - 키워드·사진 클릭 → `worksFilterRequest`로 WORKS 필터를 켜고 필터 줄로 올라간다. 매핑: Operation→COMMUNITY, Marketing→BTL, Branding→POP UP, Exhibition→EXHIBITION, Arts→PERFORMANCE (`sections/WeDo/content.ts`, 시트 원문).
+  - 사진: 해당 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 이미지 (전용 사진을 받으면 교체).
+  - 모바일·reduced-motion: 세로 목록.
+
 ### 4-4. WORKS 상세 `/works/:id` (light 기본, invert 적용)
 urbanplay 상세 구조 + santalarch 스타일:
 1. **메인 이미지** — 내비 아래 풀폭, 최대 90svh, `object-fit: cover`, 진입 시 scale 1.08 → 1.

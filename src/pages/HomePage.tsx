@@ -11,6 +11,11 @@ import ProjectList from '../sections/ProjectList/ProjectList'
 import Contact from '../sections/Contact/Contact'
 import LoopEnd from '../sections/LoopEnd/LoopEnd'
 import PlusReveal from '../components/transitions/PlusReveal'
+import BarReveal from '../components/transitions/BarReveal'
+import WeDo from '../sections/WeDo/WeDo'
+
+/** 바 전환 가운데 라벨 (가이드 시트 02) */
+const FEATURED_LABEL = ['Featured', 'Projects'] as const
 
 /** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE → CONTACT → (무한 루프) */
 export default function HomePage() {
@@ -27,7 +32,9 @@ export default function HomePage() {
       <main>
         <Home />
         <Approach />
+        <BarReveal lines={FEATURED_LABEL} next="works" />
         <Works initial={restored} />
+        <WeDo />
         <ProjectList />
         <PlusReveal next="profile" />
         <Profile />
