@@ -146,6 +146,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 ### 4-1b. APPROACH (light) — 가이드 시트 01, santalarch Philosophy 도입부·Approach 구간
 - 문구는 `src/sections/Approach/content.ts`에 시트 원문 그대로 둔다 (의뢰인 확정 후 `settings/site`로 이전 예정).
 - **도입부 (`ApproachIntro`, CSS sticky, 스크롤 `--approach-intro-scroll`)**: 진행률 하나로 모든 요소를 그리는 `render(p)` 방식 — 글자는 끝까지 멈추지 않고 오르고 띠·선·줄이 그 위에서 겹쳐 진행된다(단계 사이 정지 없음). 끝 15%는 완성 장면에 머문다. `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 밝은 띠가 pivot 아래 한 줄로 줄었다가 사라진다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
+- **회전 마스크** (`sections/Approach/rotatingMask.ts`, santalarch 실측): 도입부가 화면에 붙기 전 `0.55 × 뷰포트` 스크롤 동안, 화면 가운데를 지나는 경계선이 -123°(가파른 사선)에서 0°(수평)로 돈다. 경계선 한쪽(처음엔 오른쪽 위, 끝엔 아래)만 보이도록 히어로 카피(`[data-hero-mask]`)와 도입부 문구를 같은 반평면 clip-path 로 자르고, 경계선은 얇은 선(`maskLine`, 화면 고정)으로 그린다. 수평이 된 뒤에는 도입부의 가로선이 이어받고, 어두운 띠가 덮으면 선이 사라진다.
 - **소개 (`ApproachStatement`, sticky)**: 촘촘한 모눈 위 왼쪽 큰 단어 `Approach`(마스크 업) + 오른쪽(col5) 작은 문단(단어 opacity) → 모눈이 걷히고 가운데 세로선만 남는다. santalarch 'Our Values / Quiet' 장면.
 - **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
 - reduced-motion: 도입부는 마지막 장면만 정적으로 표시.

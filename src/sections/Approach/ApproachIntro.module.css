@@ -4,7 +4,7 @@
 }
 
 .stage {
-  --mask-y: 48%; /* 줄이 지워지는 가로선 높이 */
+  --mask-y: 50%; /* 줄이 지워지는 가로선 높이 = 회전 마스크가 멈추는 화면 가운데 */
   position: sticky;
   top: 0;
   height: 100svh;
@@ -19,6 +19,18 @@
   display: block;
   width: fit-content;
   white-space: nowrap;
+}
+
+/* 회전 마스크의 경계선: 화면 가운데에 고정, 각도는 JS 가 회전 */
+.maskLine {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 300vmax;
+  height: var(--hairline);
+  background: var(--line-strong);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* 밝은 문구: 가로선 위로 넘어간 부분은 잘린다 */

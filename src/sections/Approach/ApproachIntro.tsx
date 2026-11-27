@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type Ref } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB } from '../../lib/lenis'
+import { gsap, SCRUB, ScrollTrigger } from '../../lib/lenis'
+import { halfPlaneClip, maskAngle } from './rotatingMask'
 import styles from './ApproachIntro.module.css'
 
 /** 마지막 장면에 머무는 구간 (스크롤 길이 비율) — 빠르게 내려도 끝 장면이 완성된 뒤 넘어간다 */
@@ -21,6 +22,10 @@ const PHASE = {
 } as const
 /** pivot 이 끝까지 올라가는 거리 (줄 높이 배수, 가로선 기준) */
 const RISE_LINES = 1
+/** 회전 마스크가 도는 스크롤 길이 (뷰포트 높이 배수) — 도입부가 화면에 붙기 직전까지 (santalarch 100→557px @857) */
+const MASK_SCROLL = 0.55
+/** 경계선이 사라지는 도입부 진행률 (어두운 띠가 덮기 시작한 뒤) */
+const LINE_FADE = [0.45, 0.55] as const
 const DIM = 0.35
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
@@ -62,6 +67,7 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const clipRef = useRef<HTMLDivElement>(null)
+  const lineRef = useRef<HTMLSpanElement>(null)
   const blockRef = useRef<HTMLParagraphElement>(null)
   const pivotRef = useRef<HTMLSpanElement>(null)
   const darkPivotRef = useRef<HTMLSpanElement>(null)
@@ -73,7 +79,8 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
     const block = blockRef.current
     const lightPivot = pivotRef.current
     const darkPivot = darkPivotRef.current
-    if (reduced || !root || !stage || !clip || !block || !lightPivot || !darkPivot) return
+    const line = lineRef.current
+    if (reduced || !root || !stage || !clip || !block || !lightPivot || !darkPivot || !line) return
 
     const panels = [...stage.querySelectorAll<HTMLElement>('[data-panel]')]
     const [topPanel, bottomPanel] = panels
@@ -103,8 +110,10 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
       const pBottom = pTop + lineH
 
       block.style.transform = `translate3d(0, ${y}px, 0)`
-      // 가로선은 pivot 이 닿은 뒤로는 pivot 윗변을 따라 올라가 pivot 을 자르지 않는다
-      clip.style.clipPath = `inset(${Math.min(maskY, pTop)}px 0px 0px 0px)`
+      // 붙은 뒤의 가로선(회전 마스크의 마지막 상태). pivot 이 닿은 뒤로는 pivot 윗변을 따라 올라가 pivot 을 자르지 않는다
+      if (p > 0) clip.style.clipPath = `inset(${Math.min(maskY, pTop)}px 0px 0px 0px)`
+      introP = p
+      updateLine()
       darkStacks.forEach((s) => (s.style.transform = `translate3d(${darkX}px, ${darkBase + y}px, 0)`))
 
       // 위 띠 [a, b], 아래 띠 [c, d]
@@ -129,6 +138,42 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
       )
     }
 
+    // 회전 마스크: 도입부가 화면에 붙기 전까지 히어로 카피와 도입부 문구를 같은 경계선으로 자른다
+    let maskP = 0
+    let introP = 0
+    const heroTargets = () => [clip, ...document.querySelectorAll<HTMLElement>('[data-hero-mask]')]
+    const applyMask = () => {
+      const angle = maskAngle(maskP)
+      heroTargets().forEach((el) => {
+        if (el === clip && introP > 0) return // 붙은 뒤엔 render 가 맡는다
+        el.style.clipPath = maskP > 0 ? halfPlaneClip(el.getBoundingClientRect(), angle, innerWidth, innerHeight) : ''
+      })
+      line.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
+    }
+    const updateLine = () => {
+      line.style.opacity = String(maskP > 0 ? 1 - span(introP, LINE_FADE) : 0)
+    }
+    const maskTrigger = ScrollTrigger.create({
+      trigger: root,
+      start: () => `top top+=${innerHeight * MASK_SCROLL}`,
+      end: 'top top',
+      onUpdate: (self) => {
+        maskP = self.progress
+        applyMask()
+        updateLine()
+      },
+      onRefresh: (self) => {
+        maskP = self.progress
+        applyMask()
+        updateLine()
+      },
+    })
+    // 마스크 대상은 스크롤 때마다 화면 위치가 바뀌므로 진행률이 그대로여도 매 프레임 다시 자른다
+    const onTick = () => {
+      if (maskP > 0 && maskP < 1) applyMask()
+    }
+    gsap.ticker.add(onTick)
+
     const state = { p: 0 }
     measure()
     render(0)
@@ -150,6 +195,9 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
     return () => {
       tween.scrollTrigger?.kill()
       tween.kill()
+      maskTrigger.kill()
+      gsap.ticker.remove(onTick)
+      heroTargets().forEach((el) => (el.style.clipPath = ''))
     }
   }, [reduced])
 
@@ -164,6 +212,8 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
   return (
     <div ref={rootRef} className={styles.root}>
       <div ref={stageRef} className={styles.stage}>
+        {/* 회전하는 경계선 (화면 고정) — 어두운 띠보다 먼저 그려 띠에 덮인다 */}
+        <span ref={lineRef} className={styles.maskLine} aria-hidden="true" />
         <div ref={clipRef} className={styles.lightClip}>
           <p ref={blockRef} className={styles.lightBlock}>
             {lead.map((text) => (

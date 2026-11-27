@@ -73,7 +73,8 @@ export default function Home({ mirror = false }: Props) {
 
       <Nav variant={mirror ? 'mirror' : 'inline'} />
 
-      <div ref={contentEl} className={`grid ${styles.content}`}>
+      {/* data-hero-mask: APPROACH 도입부의 회전 마스크가 함께 자른다 (복제 화면은 맨 위 상태 그대로) */}
+      <div ref={contentEl} className={`grid ${styles.content}`} data-hero-mask={mirror ? undefined : ''}>
         {settings?.heroTagline && (
           <p className={`col-label ${styles.tagline}`} data-reveal>
             {settings.heroTagline}
