@@ -7,6 +7,7 @@ import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { ScrollTrigger } from '../../lib/lenis'
 import { saveWorksReturn, worksView } from '../../lib/worksReturn'
+import { holdInPlace } from '../../lib/scrollAnchor'
 import GridLines from '../../components/GridLines/GridLines'
 import WordReveal from '../../components/WordReveal/WordReveal'
 import styles from './ProjectList.module.css'
@@ -29,6 +30,11 @@ function groupByYear(works: readonly Work[]): YearGroup[] {
     else groups.push({ year: w.year, works: [w] })
   }
   return groups
+}
+
+/** 아코디언 패널 전환 시간 (ms) — CSS --dur-accordion 에서 읽는다 */
+function accordionMs(el: HTMLElement) {
+  return parseFloat(getComputedStyle(el).getPropertyValue('--dur-accordion')) * 1000 || 0
 }
 
 interface CategoryGroup {
@@ -70,7 +76,11 @@ export default function ProjectList() {
   )
   const [openKey, setOpenKey] = useState<string | null | undefined>(undefined) // undefined = 아직 고르지 않음 → 첫 카테고리
   const open = openKey === undefined ? (groups[0]?.key ?? null) : openKey
-  const toggle = (key: string) => setOpenKey(open === key ? null : key)
+  const toggle = (key: string, head: HTMLElement) => {
+    // 위 카테고리가 접히는 동안 누른 제목이 끌려 올라가지 않게 제자리에 붙잡는다 (패널 전환 시간 + 여유)
+    if (!reduced) holdInPlace(head, accordionMs(head) + 100)
+    setOpenKey(open === key ? null : key)
+  }
   const years = works?.map((w) => w.year) ?? []
   const intro = works?.length
     ? `Project List\n${Math.min(...years)} — ${Math.max(...years)}\n${works.length} projects`
@@ -146,7 +156,7 @@ export default function ProjectList() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   data-cursor="hover"
-                  onClick={() => toggle(g.key)}
+                  onClick={(e) => toggle(g.key, e.currentTarget)}
                 >
                   <span className={styles.title}>{g.label}</span>
                   <ThinPlus />
