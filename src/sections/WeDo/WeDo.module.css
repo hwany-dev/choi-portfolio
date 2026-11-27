@@ -20,25 +20,40 @@
   position: relative;
 }
 
-/* 화면이 붙어 있는 무대: 키워드 줄은 위쪽 가로선, 사진·설명은 그 아래 */
+/* 화면이 붙어 있는 무대 (santalarch Services): 사진 띠는 화면 아래에 붙고(창 너비 × 8/7 높이),
+   키워드 줄은 그 바로 위, 설명은 사진 윗변 높이에서 시작한다 */
 .stage {
+  --wedo-media-h: calc(2 * var(--col-w) / (var(--wedo-image-ratio)));
+  --wedo-media-top: calc(100svh - var(--wedo-media-h));
+  --wedo-track-top: calc(var(--wedo-media-top) - var(--block-gap) - var(--fs-wedo));
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
-  grid-template-rows: var(--wedo-track-top) auto 1fr;
+  grid-template-rows: 1fr;
 }
 
-.trackWrap {
-  grid-row: 2;
-  grid-column: var(--col-content) / -1;
-  margin-right: calc(-1 * var(--gutter)); /* 오른쪽 화면 끝까지 흘러가게 */
+/* 창 열(col5~6). 흐린 줄은 창 밖까지 보이고(.lane), 밝은 줄과 사진은 창 안에서만 보인다(.window) */
+.lane,
+.window {
+  grid-row: 1;
+  grid-column: var(--col-content) / span 2;
+  position: relative;
+  container-type: inline-size;
 }
 
+.window {
+  overflow: clip;
+  pointer-events: none; /* 클릭은 아래 흐린 줄의 버튼과 사진 버튼이 받는다 */
+}
+
+/* 키워드 띠: 칸 너비 = 창 너비, 칸 간격 = 창의 20% (사진 띠와 같은 간격). x 는 JS 가 옮긴다 */
 .track {
+  position: absolute;
+  top: var(--wedo-track-top);
+  left: 0;
   display: flex;
-  gap: var(--wedo-word-gap);
-  width: max-content;
+  gap: calc(100cqi * 0.2);
   font-size: var(--fs-wedo);
   letter-spacing: var(--ls-large);
   line-height: 1;
@@ -46,59 +61,60 @@
   will-change: transform;
 }
 
-/* 이미 지나간 키워드도 왼쪽(col1~4)에 흐리게 보인다 */
-.trackWrap {
-  overflow: visible;
+.slot {
+  flex: none;
+  width: 100cqi;
+}
+
+.dim {
+  color: color-mix(in srgb, var(--fg) 18%, transparent); /* santalarch: 창 밖 키워드는 거의 배경에 묻힌다 */
 }
 
 .word {
   display: block;
-  transition: color var(--dur-hover);
 }
 
 .texts {
-  grid-row: 3;
+  grid-row: 1;
   grid-column: 1 / var(--col-label-end, 3);
   position: relative;
-  padding-top: var(--block-gap);
 }
 
 .text {
   position: absolute;
-  top: var(--block-gap);
+  top: var(--wedo-media-top);
   left: 0;
   right: 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  opacity: 0;
+  transition: opacity var(--dur-theme) var(--ease-out);
 }
 
-.text:first-child {
-  position: relative;
-  top: 0;
+.text[data-on] {
+  opacity: 1;
 }
 
+/* 사진 띠: 모두 창 왼쪽(0)에 겹쳐 두고 JS 가 x·scale 을 준다. 뒤 사진이 위에 쌓인다.
+   커진 채 들어오는 사진은 띠 높이로 잘려 윗변이 맞는다(왼쪽으로만 앞 사진을 덮는다) */
 .images {
-  grid-row: 3;
-  grid-column: var(--col-content) / span 2;
-  position: relative;
-  padding-top: var(--block-gap);
+  position: absolute;
+  top: var(--wedo-media-top);
+  left: 0;
+  right: 0;
+  height: var(--wedo-media-h);
+  overflow: clip;
 }
 
 .imageButton {
-  --wipe-right: 0%;
-  --wipe-bottom: 0%;
-  clip-path: inset(0% var(--wipe-right) var(--wipe-bottom) 0%);
   position: absolute;
-  top: var(--block-gap);
-  left: 0;
-  right: 0;
-  display: block;
-  will-change: clip-path;
-}
-
-.imageButton:first-child {
-  position: relative;
   top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  pointer-events: auto;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .image {

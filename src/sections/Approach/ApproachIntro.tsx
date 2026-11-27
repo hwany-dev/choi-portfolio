@@ -125,9 +125,11 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
       const tb = ease(span(p, PHASE.bands))
       const ts = ease(span(p, PHASE.strip))
       const tl = span(p, PHASE.line)
+      // 밝은 띠는 위·아래 두 어두운 띠가 동시에 가운데로 모여 한 줄로 줄었다가 닫힌다
+      const mid = (pTop + pBottom) / 2
       const a = lerp(H * 0.38, 0, tb)
-      const b = lerp(lerp(H * 0.38, pTop, tb), pBottom - HAIRLINE, ts)
-      const c = lerp(lerp(H * 0.86, pBottom, tb), pBottom - HAIRLINE, tl)
+      const b = lerp(lerp(lerp(H * 0.38, pTop, tb), mid - HAIRLINE / 2, ts), mid, tl)
+      const c = lerp(lerp(lerp(H * 0.86, pBottom, tb), mid + HAIRLINE / 2, ts), mid, tl)
       const d = lerp(H * 0.86, H, tb)
       topPanel.style.clipPath = `inset(${a}px 0px ${H - b}px 0px)`
       bottomPanel.style.clipPath = `inset(${c}px 0px ${H - d}px 0px)`

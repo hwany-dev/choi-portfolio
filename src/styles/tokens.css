@@ -151,7 +151,6 @@ html[data-inverted] {
 :root {
   --fs-wedo: clamp(28px, 0.6rem + 2.6vw, 64px);  /* 키워드 줄 (santalarch 52px @1456) */
   --wedo-word-gap: 1.2em;
-  --wedo-track-top: 38svh;                       /* 키워드 줄 높이 */
   --wedo-step-scroll: 70svh;                     /* 키워드 하나가 넘어가는 스크롤 길이 */
-  --wedo-image-ratio: 4 / 5;
+  --wedo-image-ratio: 7 / 8;                     /* santalarch 사진 칸 378×429 */
 }

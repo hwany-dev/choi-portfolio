@@ -8,66 +8,103 @@ import { WE_DO, type WeDoItem } from './content'
 import WeDoImage from './WeDoImage'
 import styles from './WeDo.module.css'
 
-/** 키워드가 활성이 아닐 때의 밝기 */
-const DIM = 0.3
+/** 창에 들어오는 사진의 시작 배율 — 창 왼쪽에 닿으면 1 이 된다 (santalarch 실측 1.5 → 1) */
+const ENTER_SCALE = 1.5
+/** 칸 사이 간격 (창 너비 비율, santalarch 5vw / 25vw) */
+const GAP = 0.2
 
 /** 키워드·사진 클릭 → 위 WORKS 그리드로 올라가 해당 카테고리 필터를 켠다 */
 function openCategory(item: WeDoItem) {
   worksFilterRequest.set(normalizeCategory(item.category))
 }
 
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
+
 /**
  * WE DO (가이드 시트 02, santalarch Services).
- * 큰 'WE DO'가 지나간 뒤 화면이 붙고, 키워드 줄이 왼쪽으로 흘러가며 col5에 온 키워드만 밝아진다.
- * 활성 키워드 아래 사진이 위에서부터 드러나고, 왼쪽 설명이 바뀐다.
+ * 화면 가운데 오른쪽에 고정된 창(col5~6)이 있고, 키워드와 사진이 같은 칸 간격으로 한 띠가 되어 오른쪽에서 왼쪽으로 흐른다.
+ * 창 안의 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹친다).
+ * 사진은 1.5배 크기로 들어와 창 왼쪽에 닿으며 1배가 되고 그 자리에 멈춰, 다음 사진이 그 위로 밀려 들어와 쌓인다.
+ * 마지막 사진이 닿은 뒤에는 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다.
  * 모바일·reduced-motion은 세로 목록.
  */
 export default function WeDo() {
   const reduced = usePrefersReducedMotion()
   const mobile = useMediaQuery('(max-width: 768px)')
   const rootRef = useRef<HTMLDivElement>(null)
+  const windowRef = useRef<HTMLDivElement>(null)
   const sectionRef = useSectionRef('works') // WORKS의 연장 — 내비·인디케이터는 Works 유지
   const items = WE_DO.items
   const animated = !reduced && !mobile
 
   useLayoutEffect(() => {
     const root = rootRef.current
-    if (!animated || !root) return
-    const ctx = gsap.context(() => {
-      const words = gsap.utils.toArray<HTMLElement>('[data-word]')
-      const offset = (i: number) => -(words[i].offsetLeft - words[0].offsetLeft)
+    const win = windowRef.current
+    if (!animated || !root || !win) return
+    const tracks = [...root.querySelectorAll<HTMLElement>('[data-track]')]
+    const images = [...root.querySelectorAll<HTMLElement>('[data-image]')]
+    const texts = [...root.querySelectorAll<HTMLElement>('[data-text]')]
+    const last = items.length - 1
 
-      gsap.set(words.slice(1), { opacity: DIM })
-      gsap.set('[data-image]:not(:first-child)', { '--wipe-bottom': '100%' })
-      gsap.set('[data-text]:not(:first-child)', { autoAlpha: 0 })
+    // 창 기준 좌표 (리사이즈 때 다시 잰다)
+    let winLeft = 0
+    let winW = 0
+    let from = 0
+    let to = 0
+    const measure = () => {
+      winLeft = win.getBoundingClientRect().left
+      winW = win.offsetWidth
+      const stride = winW * (1 + GAP)
+      from = innerWidth - winLeft // 첫 칸이 화면 오른쪽 끝에서 출발
+      to = -(last * stride + winW) // 마지막 칸이 창 왼쪽 밖으로 빠질 때까지
+    }
 
-      const tl = gsap.timeline({
-        defaults: { ease: 'power2.inOut', duration: 1 },
-        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+    let active = -2
+    const render = (p: number) => {
+      const stride = winW * (1 + GAP)
+      const shift = from + (to - from) * p
+      tracks.forEach((t) => (t.style.transform = `translate3d(${shift}px, 0, 0)`))
+      const lastSlot = last * stride + shift
+      images.forEach((_, k) => {
+        const slot = k * stride + shift
+        // 창 왼쪽에 닿으면 멈춰 쌓이고, 마지막 사진이 지나가면 쌓인 사진이 함께 따라 나간다
+        const x = Math.max(slot, Math.min(0, lastSlot))
+        const scale = 1 + (ENTER_SCALE - 1) * clamp01(slot / winW)
+        images[k].style.transform = `translate3d(${x}px, 0, 0) scale(${scale})`
       })
-      // 사진 가림은 CSS 변수(--wipe-*)만 보간한다 — clip-path 문자열을 직접 보간하면 브라우저가 줄여 돌려준 값과 짝이 어긋난다
-      tl.fromTo('[data-image]:first-child', { '--wipe-bottom': '100%' }, { '--wipe-bottom': '0%', duration: 0.6 })
-      for (let i = 1; i < items.length; i++) {
-        tl.to('[data-track]', { x: () => offset(i) }, '+=0.4')
-          .to(words[i - 1], { opacity: DIM }, '<')
-          .to(words[i], { opacity: 1 }, '<')
-          .to(`[data-image]:nth-child(${i + 1})`, { '--wipe-bottom': '0%' }, '<')
-          // 이전 사진은 위로 걷힌다 — 다음 키워드에 사진이 없어도 이전 사진이 남지 않게
-          .to(`[data-image]:nth-child(${i})`, { '--wipe-bottom': '100%' }, '<')
-          .to(`[data-text]:nth-child(${i})`, { autoAlpha: 0, duration: 0.4 }, '<')
-          .to(`[data-text]:nth-child(${i + 1})`, { autoAlpha: 1, duration: 0.4 }, '<0.5')
+      // 설명: 창의 절반 이상을 덮은 가장 최근 사진의 설명. 모두 빠져나가면 숨긴다
+      const covering = images.reduce((n, _, k) => (k * stride + shift <= winW / 2 ? k : n), -1)
+      const next = lastSlot < -winW / 2 ? -1 : covering
+      if (next !== active) {
+        active = next
+        texts.forEach((t, k) => t.toggleAttribute('data-on', k === active))
       }
-      // 퇴장: 키워드 줄이 계속 흘러 마지막 단어도 흐려지고, 사진은 오른쪽부터 가늘어져 사라지고, 설명도 사라진다
-      // → 빈 화면이 된 뒤 고정이 풀려 다음 섹션이 올라온다 (santalarch Services → Process)
-      const last = items.length - 1
-      tl.to('[data-track]', { x: () => offset(last) - words[last].offsetWidth * 1.5 }, '+=0.4')
-        .to(words[last], { opacity: DIM }, '<')
-        .to('[data-image]', { '--wipe-right': '100%' }, '<')
-        .to(`[data-text]:nth-child(${items.length})`, { autoAlpha: 0, duration: 0.4 }, '<')
-        .to('[data-track]', { autoAlpha: 0, duration: 0.5 }, '-=0.3')
-        .to({}, { duration: 0.3 })
-    }, root)
-    return () => ctx.revert()
+    }
+
+    const state = { p: 0 }
+    measure()
+    render(0)
+    const tween = gsap.to(state, {
+      p: 1,
+      ease: 'none',
+      onUpdate: () => render(state.p),
+      scrollTrigger: {
+        trigger: root,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,
+        onRefresh: () => {
+          measure()
+          render(state.p)
+        },
+      },
+    })
+    return () => {
+      tween.scrollTrigger?.kill()
+      tween.kill()
+      ;[...tracks, ...images].forEach((el) => (el.style.transform = ''))
+      texts.forEach((t) => t.removeAttribute('data-on'))
+    }
   }, [animated, items])
 
   return (
@@ -89,11 +126,12 @@ export default function WeDo() {
               ))}
             </div>
 
-            <div className={styles.trackWrap}>
-              <ul className={styles.track} data-track>
+            {/* 흐린 키워드 줄 (실제 버튼) */}
+            <div className={styles.lane}>
+              <ul className={`${styles.track} ${styles.dim}`} data-track>
                 {items.map((item) => (
-                  <li key={item.keyword}>
-                    <button type="button" className={styles.word} data-word onClick={() => openCategory(item)}>
+                  <li key={item.keyword} className={styles.slot}>
+                    <button type="button" className={styles.word} onClick={() => openCategory(item)}>
                       {item.keyword}
                     </button>
                   </li>
@@ -101,20 +139,30 @@ export default function WeDo() {
               </ul>
             </div>
 
-            <div className={styles.images}>
-              {items.map((item) => (
-                <button
-                  key={item.keyword}
-                  type="button"
-                  className={styles.imageButton}
-                  data-image
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  onClick={() => openCategory(item)}
-                >
-                  <WeDoImage category={item.category} className={styles.image} imgClassName={styles.img} />
-                </button>
-              ))}
+            {/* 창: 같은 줄을 밝게 다시 그려 창 모양으로 자르고, 사진도 이 창 안에서만 보인다 */}
+            <div ref={windowRef} className={styles.window}>
+              <ul className={`${styles.track} ${styles.bright}`} data-track aria-hidden="true">
+                {items.map((item) => (
+                  <li key={item.keyword} className={styles.slot}>
+                    {item.keyword}
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.images}>
+                {items.map((item) => (
+                  <button
+                    key={item.keyword}
+                    type="button"
+                    className={styles.imageButton}
+                    data-image
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onClick={() => openCategory(item)}
+                  >
+                    <WeDoImage category={item.category} className={styles.image} imgClassName={styles.img} />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
