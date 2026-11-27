@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { useSiteSettings } from '../../data/queries'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { getLenis, gsap, SCRUB, ScrollTrigger } from '../../lib/lenis'
+import { getLenis, gsap, ScrollTrigger } from '../../lib/lenis'
 import { navSuppressed } from '../../lib/navigation'
 import Wordmark from '../../components/Wordmark/Wordmark'
 import Home from '../Home/Home'
@@ -47,7 +47,7 @@ export default function LoopEnd() {
             trigger: root,
             start: 'top top',
             end: 'bottom bottom',
-            scrub: SCRUB,
+            scrub: true,
             onUpdate: (self) => {
               navSuppressed.set(self.progress > MIRROR_VISIBLE)
               if (self.direction > 0 && self.progress >= JUMP_AT) jumpToTop()

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB } from '../../lib/lenis'
+import { gsap } from '../../lib/lenis'
 import type { SectionId } from '../../lib/sections'
 import styles from './BarReveal.module.css'
 
@@ -32,7 +32,7 @@ export default function BarReveal({ lines, next }: Props) {
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB },
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true },
         })
         // transform 은 합성 레이어에서 처리돼 부드럽고, 가운데 기준이라 양쪽으로 똑같이 퍼진다
         // (clip-path 문자열 보간은 브라우저가 inset 값을 줄여 돌려줘 한쪽만 움직일 수 있다)

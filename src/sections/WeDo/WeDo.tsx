@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { normalizeCategory } from '../../data/parse'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB } from '../../lib/lenis'
+import { gsap } from '../../lib/lenis'
 import { worksFilterRequest } from '../../lib/worksFilter'
 import { WE_DO, type WeDoItem } from './content'
 import WeDoImage from './WeDoImage'
@@ -43,7 +43,7 @@ export default function WeDo() {
 
       const tl = gsap.timeline({
         defaults: { ease: 'power2.inOut', duration: 1 },
-        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
       })
       // 사진 가림은 CSS 변수(--wipe-*)만 보간한다 — clip-path 문자열을 직접 보간하면 브라우저가 줄여 돌려준 값과 짝이 어긋난다
       tl.fromTo('[data-image]:first-child', { '--wipe-bottom': '100%' }, { '--wipe-bottom': '0%', duration: 0.6 })

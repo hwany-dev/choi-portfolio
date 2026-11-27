@@ -36,19 +36,34 @@ export default function ApproachCounters({ title, label, counters }: Props) {
     const ctx = gsap.context(() => {
       const rows = gsap.utils.toArray<HTMLElement>('[data-row]')
       const setters = rows.map((row) => gsap.quickSetter(row, 'x', 'px'))
-      // 줄마다 화면 속 높이로 가로 위치를 정한다 (세로는 일반 스크롤)
-      const place = () => {
+      // 줄마다 화면 속 높이로 가로 위치를 정한다 (세로는 일반 스크롤).
+      // 위치는 refresh 때만 재고, 스크롤 중엔 스크롤 값으로 계산만 한다 (레이아웃 읽기 없음)
+      let docTops: number[] = []
+      let offscreens: number[] = []
+      const measure = () => {
+        docTops = rows.map((row) => row.getBoundingClientRect().top + window.scrollY)
+        offscreens = rows.map((row) => innerWidth - row.offsetLeft) // 이만큼 밀면 화면 오른쪽 밖
+      }
+      const place = (scroll: number) => {
         const vw = innerWidth
         const vh = innerHeight
-        rows.forEach((row, i) => {
-          const top = row.getBoundingClientRect().top
-          const offscreen = vw - row.offsetLeft // 이만큼 밀면 화면 오른쪽 밖
-          const t = Math.max(0, top / vh)
-          setters[i](Math.min(offscreen, SLIDE * vw * t * t))
+        rows.forEach((_, i) => {
+          const t = Math.max(0, (docTops[i] - scroll) / vh)
+          setters[i](Math.min(offscreens[i], SLIDE * vw * t * t))
         })
       }
-      ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: place, onRefresh: place })
-      place()
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => place(self.scroll()),
+        onRefresh: (self) => {
+          measure()
+          place(self.scroll())
+        },
+      })
+      measure()
+      place(window.scrollY)
       gsap.from('[data-title-line]', {
         yPercent: 105,
         duration: 0.9,

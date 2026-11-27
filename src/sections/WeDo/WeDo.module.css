@@ -43,6 +43,7 @@
   letter-spacing: var(--ls-large);
   line-height: 1;
   white-space: nowrap;
+  will-change: transform;
 }
 
 /* 이미 지나간 키워드도 왼쪽(col1~4)에 흐리게 보인다 */
@@ -92,6 +93,7 @@
   left: 0;
   right: 0;
   display: block;
+  will-change: clip-path;
 }
 
 .imageButton:first-child {

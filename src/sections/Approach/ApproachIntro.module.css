@@ -37,6 +37,7 @@
   position: absolute;
   inset: 0;
   clip-path: inset(var(--mask-y) 0 0 0);
+  will-change: clip-path;
 }
 
 /* 블록 윗변이 가로선에 놓이고, 오른쪽 끝은 col5 끝선에 맞춘다 */
@@ -48,6 +49,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  will-change: transform;
 }
 
 /* 어두운 띠: 테마와 무관하게 ink 바탕 / paper 글자 (invert 시 함께 뒤집힌다). 처음엔 높이 0 */
@@ -57,12 +59,14 @@
   background: var(--ink);
   color: var(--paper);
   clip-path: inset(50% 0 50% 0);
+  will-change: clip-path;
 }
 
 .darkStack {
   position: absolute;
   top: 0;
   left: 0;
+  will-change: transform;
 }
 
 /* 이어지는 줄은 4) 단계에서 나타난다 */

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type Ref } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB, ScrollTrigger } from '../../lib/lenis'
+import { gsap, ScrollTrigger } from '../../lib/lenis'
 import { halfPlaneClip, maskAngle, startAngle } from './rotatingMask'
 import styles from './ApproachIntro.module.css'
 
@@ -146,14 +146,15 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
     // 회전 마스크: 도입부가 화면에 붙기 전까지 히어로 카피와 도입부 문구를 같은 경계선으로 자른다
     let maskP = 0
     let introP = 0
-    const heroTargets = () => [clip, ...document.querySelectorAll<HTMLElement>('[data-hero-mask]')]
+    // 히어로 카피는 데이터가 오면 다시 그려지므로 노드를 캐시하지 않고 매번 찾는다
+    const targets = () => [clip, ...document.querySelectorAll<HTMLElement>('[data-hero-mask]')]
     const applyMask = () => {
       const angle = maskAngle(maskP, startAngle(innerWidth, innerHeight))
       const clipping = window.scrollY >= innerHeight * MASK_CLIP_FROM
-      heroTargets().forEach((el) => {
-        if (el === clip && introP > 0) return // 붙은 뒤엔 render 가 맡는다
-        el.style.clipPath = clipping ? halfPlaneClip(el.getBoundingClientRect(), angle, innerWidth, innerHeight) : ''
-      })
+      // 붙은 뒤의 clip 은 render 가 맡는다. 위치를 모두 읽은 뒤 한꺼번에 써서 강제 레이아웃을 한 번으로 줄인다
+      const live = targets().filter((el) => !(el === clip && introP > 0))
+      const rects = clipping ? live.map((el) => el.getBoundingClientRect()) : []
+      live.forEach((el, i) => (el.style.clipPath = clipping ? halfPlaneClip(rects[i], angle, innerWidth, innerHeight) : ''))
       line.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
     }
     const updateLine = () => {
@@ -173,11 +174,6 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
         updateLine()
       },
     })
-    // 마스크 대상은 스크롤 때마다 화면 위치가 바뀌므로 진행률이 그대로여도 매 프레임 다시 자른다
-    const onTick = () => {
-      if (maskP < 1) applyMask()
-    }
-    gsap.ticker.add(onTick)
 
     const state = { p: 0 }
     measure()
@@ -190,7 +186,7 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
         trigger: root,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: SCRUB,
+        scrub: true,
         onRefresh: () => {
           measure()
           render(Math.min(1, state.p / (1 - HOLD)))
@@ -201,8 +197,7 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
       tween.scrollTrigger?.kill()
       tween.kill()
       maskTrigger.kill()
-      gsap.ticker.remove(onTick)
-      heroTargets().forEach((el) => (el.style.clipPath = ''))
+      targets().forEach((el) => (el.style.clipPath = ''))
     }
   }, [reduced])
 

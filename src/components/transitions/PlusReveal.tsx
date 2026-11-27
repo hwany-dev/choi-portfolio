@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB } from '../../lib/lenis'
+import { gsap } from '../../lib/lenis'
 import type { SectionId } from '../../lib/sections'
 import PlusIcon from '../Nav/PlusIcon'
 import styles from './PlusReveal.module.css'
@@ -35,7 +35,7 @@ export default function PlusReveal({ next }: { next: SectionId }) {
         {
           scale: coverScale,
           ease: 'power2.in',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
         },
       )
     }, root)

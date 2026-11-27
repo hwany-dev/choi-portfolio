@@ -27,6 +27,7 @@
   background: var(--ink);
   color: var(--paper);
   --cut: 50%;
+  will-change: clip-path;
 }
 
 .panel[data-panel='top'] {

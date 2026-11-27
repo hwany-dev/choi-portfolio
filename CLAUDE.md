@@ -106,7 +106,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - `prefers-reduced-motion`이면 즉시 전환.
 
 ### 3-8b. 스크롤 연출 공통
-- 스크롤에 묶인 연출은 `scrub: SCRUB`(`lib/lenis.ts`, 0.8초) — 진행값이 스크롤을 부드럽게 늦게 쫓아가 santalarch처럼 미끄러지게 움직인다. `scrub: true`(즉시 추종)는 쓰지 않는다.
+- 부드러움은 Lenis 한 곳에서만 만든다: `new Lenis({ duration: 1.8, wheelMultiplier: 0.65 })` (santalarch 번들과 같은 값, 기본 expo-out). 스크롤에 묶인 연출은 전부 `scrub: true` — 지연을 또 얹지 않는다(숫자 scrub 을 쓰면 페이지는 멈췄는데 연출만 뒤늦게 따라와 따로 논다). 스크롤 중 레이아웃 읽기(getBoundingClientRect)는 피하고 refresh 때 잰 값으로 계산한다.
 - clip-path 는 GSAP 로 문자열을 직접 보간하지 않는다 — 브라우저가 `inset(0% 49.85% 0% 49.85%)`를 `inset(0% 49.85%)`로 줄여 돌려줘 값 짝이 어긋나고 한쪽 변만 움직인다. 단색 면은 `transform: scale`, 내용이 든 면은 CSS 변수(`--wipe-*`, `--cut`)만 보간한다.
 - 무한 루프는 아래 방향(끝 → 맨 위)만. santalarch도 맨 위에서 위로는 넘어가지 않는다(2026-11-27 확인).
 
