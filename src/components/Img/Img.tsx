@@ -10,6 +10,8 @@ interface Props {
   ratio?: string
   /** true면 lazy 대신 즉시 + fetchpriority high (상세 메인 이미지 전용) */
   priority?: boolean
+  /** true면 lazy 대신 즉시 로드 (우선순위는 보통) — 드러나는 순간 이미 로드돼 있어야 하는 연출용 */
+  eager?: boolean
   className?: string
   imgClassName?: string
   /** 원본 비율(가로/세로)과 함께 호출 */
@@ -19,7 +21,7 @@ interface Props {
 type Status = 'loading' | 'loaded' | 'error'
 
 /** 이미지 + 비율 유지 skeleton. src가 없거나 로드 실패 시 테마 dim 배경 + alt 텍스트 */
-export default function Img({ src, alt, ratio, priority = false, className, imgClassName, onLoad }: Props) {
+export default function Img({ src, alt, ratio, priority = false, eager = false, className, imgClassName, onLoad }: Props) {
   const [state, setState] = useState<{ src: typeof src; status: Status }>({ src, status: 'loading' })
   // src가 바뀌면 상태 리셋 (렌더 중 동기화)
   if (state.src !== src) setState({ src, status: 'loading' })
@@ -42,7 +44,7 @@ export default function Img({ src, alt, ratio, priority = false, className, imgC
           src={src}
           alt={alt}
           className={`${styles.img} ${imgClassName ?? ''}`}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={priority || eager ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
           onLoad={(e) => {

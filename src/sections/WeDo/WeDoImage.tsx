@@ -26,9 +26,12 @@ export default function WeDoImage({ category, className, imgClassName }: Props) 
   // 사진이 없다고 확인된 후보는 건너뛴다 (렌더 중 동기화)
   if (work && isFetched && !cover && index < candidates.length - 1) setIndex(index + 1)
 
-  // 목록·사진 URL을 아직 모르면 undefined(skeleton), 사진 있는 프로젝트가 하나도 없으면 null(대체 텍스트)
-  const src = !works ? undefined : !work ? null : isFetched ? (cover ?? null) : undefined
+  // 사진 있는 프로젝트가 하나도 없으면 아무것도 그리지 않는다 (회색 자리표시가 커졌다 사라지며 깜빡이지 않게)
+  const exhausted = Boolean(works) && (!work || (isFetched && !cover && index >= candidates.length - 1))
+  if (exhausted) return null
+  const src = works && isFetched && cover ? cover : undefined
+  // 드러나는 순간 이미 로드돼 있도록 즉시 로드
   return (
-    <Img src={src} alt={work?.title ?? category} ratio="var(--wedo-image-ratio)" className={className} imgClassName={imgClassName} />
+    <Img src={src} alt={work?.title ?? category} ratio="var(--wedo-image-ratio)" eager className={className} imgClassName={imgClassName} />
   )
 }

@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap, SCRUB } from '../../lib/lenis'
+import { gsap, ScrollTrigger } from '../../lib/lenis'
 import styles from './ApproachCounters.module.css'
 
-/** 카운터 줄이 스크롤보다 빠르게 올라가는 정도 (자기 높이 대비 %) */
-const LIST_DRIFT = -25
+/**
+ * 줄이 오른쪽에서 미끄러져 들어오는 정도 (santalarch 실측).
+ * 가로 이동 = SLIDE × 화면 폭 × (줄의 화면 속 높이 / 화면 높이)², 화면 오른쪽 밖에서 멈춘다.
+ * 아래쪽 줄일수록 덜 들어와 계단처럼 보이고, 위로 갈수록 감속하며 col5에 닿는다.
+ */
+const SLIDE = 0.5
 
 interface Counter {
   value: number
@@ -19,8 +23,8 @@ interface Props {
 
 /**
  * APPROACH 'Play with' — santalarch 'WE / SEE HEAR TOUCH FEEL' 장면.
- * 왼쪽 큰 제목은 화면 가운데에 머물고, 오른쪽 큰 카운터 줄들이 계단식으로 들여쓰기 된 채
- * 스크롤보다 조금 빠르게 지나간다 (원본처럼 잘리면 라벨을 읽을 수 없어 오른쪽 절반에 맞춘 크기). 각 숫자는 화면에 들어올 때 0에서 값까지 올라간다.
+ * 왼쪽 큰 제목은 화면 가운데에 머물고, 오른쪽 카운터 줄들은 위로 올라가며 오른쪽 화면 밖에서
+ * 미끄러져 들어온다 (오른쪽 절반에 맞춘 크기 — 원본처럼 거대하면 라벨이 잘려 읽히지 않는다). 각 숫자는 화면에 들어올 때 0에서 값까지 올라간다.
  */
 export default function ApproachCounters({ title, label, counters }: Props) {
   const reduced = usePrefersReducedMotion()
@@ -30,11 +34,21 @@ export default function ApproachCounters({ title, label, counters }: Props) {
     const root = ref.current
     if (reduced || !root) return
     const ctx = gsap.context(() => {
-      gsap.to('[data-list]', {
-        yPercent: LIST_DRIFT,
-        ease: 'none',
-        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
-      })
+      const rows = gsap.utils.toArray<HTMLElement>('[data-row]')
+      const setters = rows.map((row) => gsap.quickSetter(row, 'x', 'px'))
+      // 줄마다 화면 속 높이로 가로 위치를 정한다 (세로는 일반 스크롤)
+      const place = () => {
+        const vw = innerWidth
+        const vh = innerHeight
+        rows.forEach((row, i) => {
+          const top = row.getBoundingClientRect().top
+          const offscreen = vw - row.offsetLeft // 이만큼 밀면 화면 오른쪽 밖
+          const t = Math.max(0, top / vh)
+          setters[i](Math.min(offscreen, SLIDE * vw * t * t))
+        })
+      }
+      ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: place, onRefresh: place })
+      place()
       gsap.from('[data-title-line]', {
         yPercent: 105,
         duration: 0.9,
@@ -79,9 +93,9 @@ export default function ApproachCounters({ title, label, counters }: Props) {
         <p className={styles.label}>{label}</p>
       </div>
 
-      <ul className={styles.list} data-list>
-        {counters.map((c, i) => (
-          <li key={c.label} className={styles.row} style={{ marginLeft: `calc(${i} * var(--approach-step))` }}>
+      <ul className={styles.list}>
+        {counters.map((c) => (
+          <li key={c.label} className={styles.row} data-row>
             <span data-value={c.value}>{c.value}</span> {c.label}
           </li>
         ))}

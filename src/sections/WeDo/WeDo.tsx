@@ -45,12 +45,15 @@ export default function WeDo() {
         defaults: { ease: 'power2.inOut', duration: 1 },
         scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB, invalidateOnRefresh: true },
       })
-      tl.from('[data-image]:first-child', { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6 })
+      // fromTo: 위치를 다시 계산(refresh)해도 시작·끝 값이 그대로다 (from 은 중간 상태를 시작값으로 다시 잡을 수 있다)
+      tl.fromTo('[data-image]:first-child', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6 })
       for (let i = 1; i < items.length; i++) {
         tl.to('[data-track]', { x: () => offset(i) }, '+=0.4')
           .to(words[i - 1], { opacity: DIM }, '<')
           .to(words[i], { opacity: 1 }, '<')
           .to(`[data-image]:nth-child(${i + 1})`, { clipPath: 'inset(0% 0% 0% 0%)' }, '<')
+          // 이전 사진은 위로 걷힌다 — 다음 키워드에 사진이 없어도 이전 사진이 남지 않게
+          .to(`[data-image]:nth-child(${i})`, { clipPath: 'inset(0% 0% 100% 0%)' }, '<')
           .to(`[data-text]:nth-child(${i})`, { autoAlpha: 0, duration: 0.4 }, '<')
           .to(`[data-text]:nth-child(${i + 1})`, { autoAlpha: 1, duration: 0.4 }, '<0.5')
       }

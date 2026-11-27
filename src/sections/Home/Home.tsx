@@ -44,13 +44,6 @@ export default function Home({ mirror = false }: Props) {
         stagger: 0.08,
         delay: 0.35,
       })
-      // 스크롤 시: 카피가 살짝 위로 drift + 흐려짐
-      gsap.to(content, {
-        y: -80,
-        opacity: 0.2,
-        ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
-      })
     }, section)
     return () => ctx.revert()
   }, [ready, reduced, mirror])
@@ -63,7 +56,8 @@ export default function Home({ mirror = false }: Props) {
       aria-hidden={mirror || undefined}
       inert={mirror}
     >
-      <GridLines diagonal />
+      {/* 대각선은 APPROACH 회전 경계선이 맨 위에서 그린다. 복제 화면만 그 맨 위 상태를 정지 선으로 */}
+      <GridLines diagonal={mirror} />
 
       {settings?.siteTitle ? (
         <Wordmark as={mirror ? 'p' : 'h1'} text={settings.siteTitle} reveal={!mirror} />
@@ -73,21 +67,21 @@ export default function Home({ mirror = false }: Props) {
 
       <Nav variant={mirror ? 'mirror' : 'inline'} />
 
-      {/* data-hero-mask: APPROACH 도입부의 회전 마스크가 함께 자른다 (복제 화면은 맨 위 상태 그대로) */}
-      <div ref={contentEl} className={`grid ${styles.content}`} data-hero-mask={mirror ? undefined : ''}>
+      <div ref={contentEl} className={`grid ${styles.content}`}>
         {settings?.heroTagline && (
           <p className={`col-label ${styles.tagline}`} data-reveal>
             {settings.heroTagline}
           </p>
         )}
         {settings?.heroCopy && (
-          <p className={`col-content ${styles.copy}`} data-reveal>
+          // data-hero-mask: APPROACH 도입부의 회전 마스크가 함께 자른다 (태그라인은 제외 — santalarch 동일, 복제 화면은 맨 위 상태)
+          <p className={`col-content ${styles.copy}`} data-reveal data-hero-mask={mirror ? undefined : ''}>
             {settings.heroCopy}
           </p>
         )}
         {isError && <p className={`col-content ${styles.tagline}`}>콘텐츠를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>}
 
-        <div className={`col-content ${styles.cue}`} data-reveal>
+        <div className={`col-content ${styles.cue}`} data-reveal data-hero-mask={mirror ? undefined : ''}>
           <span className={styles.cueLine} aria-hidden="true" />
           <span>Scroll to discover</span>
         </div>

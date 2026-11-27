@@ -132,7 +132,6 @@ html[data-inverted] {
   --approach-indent: 2.6em;                          /* 도입부 둘째 줄 들여쓰기 */
   --approach-outdent: -0.15em;                       /* 도입부 셋째 줄 */
   --approach-grid-cell: calc(var(--col-w) / 6);      /* 'Quiet' 화면 모눈 크기 */
-  --approach-step: 0.3em;                            /* 카운터 계단식 들여쓰기 */
 }
 
 /* ── 전환 · 무한 루프 ─────────────────────────────────────── */

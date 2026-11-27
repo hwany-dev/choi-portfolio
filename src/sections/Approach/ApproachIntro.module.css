@@ -21,15 +21,14 @@
   white-space: nowrap;
 }
 
-/* 회전 마스크의 경계선: 화면 가운데에 고정, 각도는 JS 가 회전 */
+/* 회전 마스크의 경계선: 화면 가운데에 고정, 각도는 JS 가 회전 (맨 위에선 히어로의 대각선) */
 .maskLine {
   position: fixed;
   top: 50%;
   left: 50%;
   width: 300vmax;
   height: var(--hairline);
-  background: var(--line-strong);
-  opacity: 0;
+  background: var(--line);
   pointer-events: none;
 }
 

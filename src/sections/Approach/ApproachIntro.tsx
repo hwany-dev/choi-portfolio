@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type Ref } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { gsap, SCRUB, ScrollTrigger } from '../../lib/lenis'
-import { halfPlaneClip, maskAngle } from './rotatingMask'
+import { halfPlaneClip, maskAngle, startAngle } from './rotatingMask'
 import styles from './ApproachIntro.module.css'
 
 /** 마지막 장면에 머무는 구간 (스크롤 길이 비율) — 빠르게 내려도 끝 장면이 완성된 뒤 넘어간다 */
@@ -22,8 +22,13 @@ const PHASE = {
 } as const
 /** pivot 이 끝까지 올라가는 거리 (줄 높이 배수, 가로선 기준) */
 const RISE_LINES = 1
-/** 회전 마스크가 도는 스크롤 길이 (뷰포트 높이 배수) — 도입부가 화면에 붙기 직전까지 (santalarch 100→557px @857) */
-const MASK_SCROLL = 0.55
+/**
+ * 회전 경계선 (santalarch 실측 @ 857px 화면): 맨 위에서 화면 대각선으로 시작해 일정한 속도로 돌아
+ * 0.65 × 뷰포트(557px)에서 수평이 된다. 히어로 카피를 자르는 마스크는 0.12 × 뷰포트(100px)부터 걸린다.
+ * 수평이 된 뒤에는 도입부 문구가 가운데에 닿을 때까지 그 가로선 그대로 기다린다.
+ */
+const MASK_LEVEL_AT = 0.65
+const MASK_CLIP_FROM = 0.12
 /** 경계선이 사라지는 도입부 진행률 (어두운 띠가 덮기 시작한 뒤) */
 const LINE_FADE = [0.45, 0.55] as const
 const DIM = 0.35
@@ -143,20 +148,20 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
     let introP = 0
     const heroTargets = () => [clip, ...document.querySelectorAll<HTMLElement>('[data-hero-mask]')]
     const applyMask = () => {
-      const angle = maskAngle(maskP)
+      const angle = maskAngle(maskP, startAngle(innerWidth, innerHeight))
+      const clipping = window.scrollY >= innerHeight * MASK_CLIP_FROM
       heroTargets().forEach((el) => {
         if (el === clip && introP > 0) return // 붙은 뒤엔 render 가 맡는다
-        el.style.clipPath = maskP > 0 ? halfPlaneClip(el.getBoundingClientRect(), angle, innerWidth, innerHeight) : ''
+        el.style.clipPath = clipping ? halfPlaneClip(el.getBoundingClientRect(), angle, innerWidth, innerHeight) : ''
       })
       line.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
     }
     const updateLine = () => {
-      line.style.opacity = String(maskP > 0 ? 1 - span(introP, LINE_FADE) : 0)
+      line.style.opacity = String(1 - span(introP, LINE_FADE))
     }
     const maskTrigger = ScrollTrigger.create({
-      trigger: root,
-      start: () => `top top+=${innerHeight * MASK_SCROLL}`,
-      end: 'top top',
+      start: 0,
+      end: () => innerHeight * MASK_LEVEL_AT,
       onUpdate: (self) => {
         maskP = self.progress
         applyMask()
@@ -170,7 +175,7 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
     })
     // 마스크 대상은 스크롤 때마다 화면 위치가 바뀌므로 진행률이 그대로여도 매 프레임 다시 자른다
     const onTick = () => {
-      if (maskP > 0 && maskP < 1) applyMask()
+      if (maskP < 1) applyMask()
     }
     gsap.ticker.add(onTick)
 
