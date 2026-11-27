@@ -12,7 +12,8 @@
   --mix-hairline-strong: 12%;
 
   /* 폰트 */
-  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  /* santalarch 와 같은 Helvetica (시스템 설치본 — 파일을 배포하지 않는다). 한글 글리프는 Pretendard 로 넘어간다 */
+  --font-sans: Helvetica, 'Helvetica Neue', Arial, 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-display: 'Archivo Variable', var(--font-sans);
   --wordmark-stretch: 100%;
   --wordmark-weight: 900;
@@ -29,12 +30,16 @@
 
   --ls-base: -0.02em;
   --ls-large: -0.03em;
+  --ls-display: -0.05em;  /* santalarch 큰 문구 (103px, 줄높이 0.88) */
+  --lh-display: 0.88;
+  --ls-giant: -0.1em;     /* santalarch 'WE / SEE' 단어 (246px, 줄높이 0.87) */
+  --lh-giant: 0.87;
   --lh-wordmark: 0.8;
   --lh-large: 1.1;
   --lh-body: 1.5;
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-nav: 600;
+  --fw-nav: 500;
 
   /* 레이아웃 */
   --gutter: clamp(16px, 1.2vw, 24px);
@@ -126,8 +131,6 @@ html[data-inverted] {
   --fs-display: clamp(34px, 1rem + 6.4vw, 150px);    /* 도입부 문구 */
   --fs-statement: clamp(44px, 0.6rem + 8.4vw, 190px); /* 'Approach' 큰 단어 */
   --fs-giant: clamp(48px, 0.5rem + 11vw, 240px);     /* 'Play with' 큰 제목 */
-  --fs-counter: clamp(30px, 0.3rem + 6.2vw, 136px);  /* 카운터 줄 — 화면 오른쪽 절반에 '117 CREATORS'가 들어가는 크기 */
-  --counter-row-step: 25svh;                         /* 카운터 줄 간격 (santalarch 214px @ 857) */
   --approach-intro-scroll: 110svh;                   /* 도입부가 화면에 붙어 있는 스크롤 길이 (santalarch ≈ 화면 반~한 장) */
   --approach-hold-scroll: 120svh;                    /* Approach·Play with 장면이 붙어 있는 길이 */
   --approach-indent: 2.6em;                          /* 도입부 둘째 줄 들여쓰기 */

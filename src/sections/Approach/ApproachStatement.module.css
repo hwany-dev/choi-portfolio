@@ -41,8 +41,8 @@
   padding-bottom: 0.08em;
   font-size: var(--fs-statement);
   font-weight: var(--fw-regular);
-  letter-spacing: var(--ls-large);
-  line-height: 1;
+  letter-spacing: var(--ls-giant);
+  line-height: var(--lh-giant);
 }
 
 .titleInner {

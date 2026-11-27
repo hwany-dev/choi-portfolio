@@ -12,8 +12,8 @@
   grid-column: 1 / -1;
   font-size: var(--fs-giant);
   font-weight: var(--fw-regular);
-  letter-spacing: var(--ls-large);
-  line-height: 0.95;
+  letter-spacing: var(--ls-giant);
+  line-height: var(--lh-giant);
 }
 
 .root {

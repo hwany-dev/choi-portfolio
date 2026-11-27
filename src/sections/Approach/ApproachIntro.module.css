@@ -11,8 +11,8 @@
   overflow: hidden;
   font-size: var(--fs-display);
   font-weight: var(--fw-regular);
-  letter-spacing: var(--ls-large);
-  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-display);
 }
 
 .line {
