@@ -39,7 +39,6 @@ export default function LoopEnd() {
   useLayoutEffect(() => {
     const root = rootRef.current
     if (reduced || !root || !title) return
-    const inset = (top: number | string, bottom: number | string) => `inset(${top} 0% ${bottom} 0%)`
     const ctx = gsap.context(() => {
       gsap
         .timeline({
@@ -59,8 +58,8 @@ export default function LoopEnd() {
         // 1) 어두운 화면에서 워드마크가 아래에서 올라온다
         .from('[data-dark-wordmark] [data-letter-inner]', { yPercent: 110, stagger: 0.04, duration: 0.6, ease: 'power3.out' })
         // 2) 가운데부터 밝은 띠가 벌어지고, 복제 히어로가 제자리(맨 위)로 올라온다
-        .fromTo('[data-panel="top"]', { clipPath: inset('0%', '50%') }, { clipPath: inset('0%', '100%'), duration: 1, ease: 'power2.inOut' }, '+=0.3')
-        .fromTo('[data-panel="bottom"]', { clipPath: inset('50%', '0%') }, { clipPath: inset('100%', '0%'), duration: 1, ease: 'power2.inOut' }, '<')
+        // 띠는 CSS 변수(--cut)만 보간한다 (clip-path 문자열 보간은 값 짝이 어긋날 수 있다)
+        .fromTo('[data-panel]', { '--cut': '50%' }, { '--cut': '100%', duration: 1, ease: 'power2.inOut' }, '+=0.3')
         .from('[data-mirror]', { yPercent: 35, duration: 1, ease: 'power2.inOut' }, '<')
     }, root)
     return () => {

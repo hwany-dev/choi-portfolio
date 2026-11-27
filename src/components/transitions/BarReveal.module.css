@@ -12,11 +12,14 @@
   overflow: hidden;
 }
 
-/* 어두운 바: 테마와 무관하게 ink. clip-path 로 얇은 선 → 화면 전체 */
+/* 어두운 바: 테마와 무관하게 ink. 가운데 기준 scale 로 얇은 선 → 화면 전체 */
 .bar {
   position: absolute;
   inset: 0;
   background: var(--ink);
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .label {

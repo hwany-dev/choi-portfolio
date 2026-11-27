@@ -84,6 +84,9 @@
 }
 
 .imageButton {
+  --wipe-right: 0%;
+  --wipe-bottom: 0%;
+  clip-path: inset(0% var(--wipe-right) var(--wipe-bottom) 0%);
   position: absolute;
   top: var(--block-gap);
   left: 0;

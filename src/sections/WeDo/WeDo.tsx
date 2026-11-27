@@ -38,22 +38,22 @@ export default function WeDo() {
       const offset = (i: number) => -(words[i].offsetLeft - words[0].offsetLeft)
 
       gsap.set(words.slice(1), { opacity: DIM })
-      gsap.set('[data-image]:not(:first-child)', { clipPath: 'inset(0% 0% 100% 0%)' })
+      gsap.set('[data-image]:not(:first-child)', { '--wipe-bottom': '100%' })
       gsap.set('[data-text]:not(:first-child)', { autoAlpha: 0 })
 
       const tl = gsap.timeline({
         defaults: { ease: 'power2.inOut', duration: 1 },
         scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB, invalidateOnRefresh: true },
       })
-      // fromTo: 위치를 다시 계산(refresh)해도 시작·끝 값이 그대로다 (from 은 중간 상태를 시작값으로 다시 잡을 수 있다)
-      tl.fromTo('[data-image]:first-child', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6 })
+      // 사진 가림은 CSS 변수(--wipe-*)만 보간한다 — clip-path 문자열을 직접 보간하면 브라우저가 줄여 돌려준 값과 짝이 어긋난다
+      tl.fromTo('[data-image]:first-child', { '--wipe-bottom': '100%' }, { '--wipe-bottom': '0%', duration: 0.6 })
       for (let i = 1; i < items.length; i++) {
         tl.to('[data-track]', { x: () => offset(i) }, '+=0.4')
           .to(words[i - 1], { opacity: DIM }, '<')
           .to(words[i], { opacity: 1 }, '<')
-          .to(`[data-image]:nth-child(${i + 1})`, { clipPath: 'inset(0% 0% 0% 0%)' }, '<')
+          .to(`[data-image]:nth-child(${i + 1})`, { '--wipe-bottom': '0%' }, '<')
           // 이전 사진은 위로 걷힌다 — 다음 키워드에 사진이 없어도 이전 사진이 남지 않게
-          .to(`[data-image]:nth-child(${i})`, { clipPath: 'inset(0% 0% 100% 0%)' }, '<')
+          .to(`[data-image]:nth-child(${i})`, { '--wipe-bottom': '100%' }, '<')
           .to(`[data-text]:nth-child(${i})`, { autoAlpha: 0, duration: 0.4 }, '<')
           .to(`[data-text]:nth-child(${i + 1})`, { autoAlpha: 1, duration: 0.4 }, '<0.5')
       }
@@ -62,7 +62,7 @@ export default function WeDo() {
       const last = items.length - 1
       tl.to('[data-track]', { x: () => offset(last) - words[last].offsetWidth * 1.5 }, '+=0.4')
         .to(words[last], { opacity: DIM }, '<')
-        .to('[data-image]', { clipPath: 'inset(0% 100% 0% 0%)' }, '<')
+        .to('[data-image]', { '--wipe-right': '100%' }, '<')
         .to(`[data-text]:nth-child(${items.length})`, { autoAlpha: 0, duration: 0.4 }, '<')
         .to('[data-track]', { autoAlpha: 0, duration: 0.5 }, '-=0.3')
         .to({}, { duration: 0.3 })

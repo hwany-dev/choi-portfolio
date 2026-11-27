@@ -26,6 +26,15 @@
   align-items: center;
   background: var(--ink);
   color: var(--paper);
+  --cut: 50%;
+}
+
+.panel[data-panel='top'] {
+  clip-path: inset(0% 0% var(--cut) 0%);
+}
+
+.panel[data-panel='bottom'] {
+  clip-path: inset(var(--cut) 0% 0% 0%);
 }
 
 .darkWordmark {
