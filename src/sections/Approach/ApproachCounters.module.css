@@ -63,6 +63,11 @@
 }
 
 .row {
+  /* santalarch 단어 간격 = 화면 높이의 25% — 줄들이 화면 전체에 걸쳐 큰 호를 그린다 */
+  display: flex;
+  align-items: center;
+  column-gap: 0.25em; /* 플렉스 항목 사이 공백은 접히므로 숫자·단어 간격을 따로 준다 */
+  height: var(--counter-row-step);
   white-space: nowrap;
 }
 

@@ -127,6 +127,7 @@ html[data-inverted] {
   --fs-statement: clamp(44px, 0.6rem + 8.4vw, 190px); /* 'Approach' 큰 단어 */
   --fs-giant: clamp(48px, 0.5rem + 11vw, 240px);     /* 'Play with' 큰 제목 */
   --fs-counter: clamp(30px, 0.3rem + 6.2vw, 136px);  /* 카운터 줄 — 화면 오른쪽 절반에 '117 CREATORS'가 들어가는 크기 */
+  --counter-row-step: 25svh;                         /* 카운터 줄 간격 (santalarch 214px @ 857) */
   --approach-intro-scroll: 110svh;                   /* 도입부가 화면에 붙어 있는 스크롤 길이 (santalarch ≈ 화면 반~한 장) */
   --approach-hold-scroll: 120svh;                    /* Approach·Play with 장면이 붙어 있는 길이 */
   --approach-indent: 2.6em;                          /* 도입부 둘째 줄 들여쓰기 */
