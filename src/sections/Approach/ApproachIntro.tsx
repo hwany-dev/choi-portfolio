@@ -8,6 +8,8 @@ import styles from './ApproachIntro.module.css'
 const HOLD = 0.15
 /** 선 두께만큼 남겨 두는 밝은 줄 (px) */
 const HAIRLINE = 1
+/** 띠가 닫힌 뒤 위·아래 어두운 띠가 겹치는 폭 (px) */
+const SEAM = 2
 
 /**
  * 진행률(0~1) 구간표. 글자는 처음부터 끝까지 멈추지 않고 위로 흐르고,
@@ -128,8 +130,9 @@ export default function ApproachIntro({ lead, pivot, follow }: Props) {
       // 밝은 띠는 위·아래 두 어두운 띠가 동시에 가운데로 모여 한 줄로 줄었다가 닫힌다
       const mid = (pTop + pBottom) / 2
       const a = lerp(H * 0.38, 0, tb)
-      const b = lerp(lerp(lerp(H * 0.38, pTop, tb), mid - HAIRLINE / 2, ts), mid, tl)
-      const c = lerp(lerp(lerp(H * 0.86, pBottom, tb), mid + HAIRLINE / 2, ts), mid, tl)
+      // 닫힌 뒤에는 두 띠를 SEAM 만큼 겹친다 — 경계가 딱 맞닿으면 안티에일리어싱으로 밝은 실선이 남는다
+      const b = lerp(lerp(lerp(H * 0.38, pTop, tb), mid - HAIRLINE / 2, ts), mid + SEAM, tl)
+      const c = lerp(lerp(lerp(H * 0.86, pBottom, tb), mid + HAIRLINE / 2, ts), mid - SEAM, tl)
       const d = lerp(H * 0.86, H, tb)
       topPanel.style.clipPath = `inset(${a}px 0px ${H - b}px 0px)`
       bottomPanel.style.clipPath = `inset(${c}px 0px ${H - d}px 0px)`
