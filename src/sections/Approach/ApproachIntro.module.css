@@ -1,93 +1,88 @@
-/* APPROACH 1~2막 — 화면 한 장을 붙잡아 두고(pin) 스크롤로 진행한다 */
+/* APPROACH 도입부 — 바깥 박스 높이만큼 스크롤하는 동안 stage 가 화면에 붙어 있다 (CSS sticky) */
+.root {
+  height: calc(100svh + var(--approach-intro-scroll));
+}
+
 .stage {
-  position: relative;
+  --mask-y: 48%; /* 줄이 지워지는 가로선 높이 */
+  position: sticky;
+  top: 0;
   height: 100svh;
   overflow: hidden;
   font-size: var(--fs-display);
   font-weight: var(--fw-regular);
   letter-spacing: var(--ls-large);
-  line-height: 1;
-}
-
-/* 두 스택은 같은 원점(stage 좌상단)을 갖는다 → offsetLeft/Top 을 그대로 비교할 수 있다 */
-.stack {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-inline: var(--gutter);
-}
-
-/* 1막: 블록 오른쪽 끝을 col5 끝선에 맞춘 오른쪽 정렬 */
-.lightStack {
-  align-items: flex-end;
-  padding-right: calc(var(--gutter) + (var(--cols) - 5) * var(--col-w));
+  line-height: 1.02;
 }
 
 .line {
   display: block;
   width: fit-content;
-  overflow: clip;
-  padding-bottom: 0.08em; /* 마스크가 g·p 디센더를 자르지 않게 */
   white-space: nowrap;
 }
 
-.lineInner {
-  display: block;
-}
-
-/* 위·아래에서 pivot 줄을 향해 닫히는 검은 바 */
-.bar {
+/* 밝은 문구: 가로선 위로 넘어간 부분은 잘린다 */
+.lightClip {
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 0;
-  background: var(--ink);
+  inset: 0;
+  clip-path: inset(var(--mask-y) 0 0 0);
 }
 
-.barTop {
-  top: 0;
+/* 블록 윗변이 가로선에 놓이고, 오른쪽 끝은 col5 끝선에 맞춘다 */
+.lightBlock {
+  position: absolute;
+  top: var(--mask-y);
+  left: var(--gutter);
+  right: calc(var(--gutter) + (var(--cols) - 5) * var(--col-w));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
-.barBottom {
-  bottom: 0;
-}
-
-/* 2막: 테마와 무관하게 ink 바탕 / paper 글자 (invert 시 함께 뒤집힌다) */
-.dark {
+/* 어두운 띠: 테마와 무관하게 ink 바탕 / paper 글자 (invert 시 함께 뒤집힌다). 처음엔 높이 0 */
+.panel {
   position: absolute;
   inset: 0;
   background: var(--ink);
   color: var(--paper);
-  visibility: hidden;
-  opacity: 0;
+  clip-path: inset(50% 0 50% 0);
 }
 
 .darkStack {
-  align-items: flex-start;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-.follow {
-  display: block;
+/* 이어지는 줄은 4) 단계에서 나타난다 */
+.panel [data-follow] {
+  opacity: 0;
 }
 
-.indent {
+/* santalarch: 둘째 줄은 pivot 중간쯤에서, 셋째 줄은 pivot보다 살짝 왼쪽에서 시작 */
+.follow0 {
   margin-left: var(--approach-indent);
 }
 
-/* reduced-motion: 움직임 없이 2막 완성 상태만 보여준다 */
-.stage[data-reduced='true'] .dark {
-  visibility: visible;
-  opacity: 1;
+.follow1 {
+  margin-left: var(--approach-outdent);
 }
 
-.stage[data-reduced='true'] .darkStack {
-  align-items: center;
+/* reduced-motion: 움직임 없이 마지막 장면만 */
+.static {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.static .darkStack {
+  position: static;
 }
 
 @media (max-width: 768px) {
-  .lightStack {
-    padding-right: var(--gutter);
+  .lightBlock {
+    right: var(--gutter);
   }
 }

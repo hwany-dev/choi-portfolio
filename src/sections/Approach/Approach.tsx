@@ -4,7 +4,7 @@ import ApproachIntro from './ApproachIntro'
 import ApproachStatement from './ApproachStatement'
 import { APPROACH } from './content'
 
-/** APPROACH (가이드 시트 01): 문구 전환(pin) → 소개 문단 → Play with 카운터 */
+/** APPROACH (가이드 시트 01): 도입부 문구 전환 → 소개(Quiet 장면) → Play with 카운터(WE 장면) */
 export default function Approach() {
   const sectionRef = useSectionRef('approach')
 
@@ -12,7 +12,7 @@ export default function Approach() {
     <section id="approach" ref={sectionRef}>
       <ApproachIntro lead={APPROACH.lead} pivot={APPROACH.pivot} follow={APPROACH.follow} />
       <ApproachStatement title={APPROACH.title} body={APPROACH.body} />
-      <ApproachCounters label={APPROACH.countersLabel} title={APPROACH.countersTitle} counters={APPROACH.counters} />
+      <ApproachCounters title={APPROACH.playTitle} label={APPROACH.playLabel} counters={APPROACH.counters} />
     </section>
   )
 }

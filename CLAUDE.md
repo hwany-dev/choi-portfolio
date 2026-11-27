@@ -140,10 +140,10 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 4-1b. APPROACH (light) — 가이드 시트 01, santalarch Philosophy 도입부·Approach 구간
 - 문구는 `src/sections/Approach/content.ts`에 시트 원문 그대로 둔다 (의뢰인 확정 후 `settings/site`로 이전 예정).
-- **1~2막 (`ApproachIntro`, pin `+=320%`, scrub)**: 밝은 화면에 `Creative Bridges / Open / Possibilities`가 줄 단위 마스크로 올라와 col5 끝선 기준 오른쪽 정렬로 쌓인다 → 위·아래 ink 바가 마지막 줄(pivot)을 향해 닫힌다 → ink 패널로 바뀌며 pivot만 남는다 → pivot이 맨 윗줄로 올라가고 `Become`(들여쓰기) / `Experience`가 드러난다.
-- **3막 (`ApproachStatement`)**: 왼쪽 큰 단어 `Approach`(줄 reveal) + 오른쪽 소개 문단(단어 opacity scrub). santalarch 'Quiet' 화면 구도.
-- **4막 (`ApproachCounters`)**: 왼쪽 `Connection` + 소문구 `Play with` sticky, 오른쪽 큰 카운터(`124 BRANDS` …)가 지나가며 0 → 값 카운트업(1회). santalarch 'WE / SEE HEAR TOUCH FEEL' 구도.
-- reduced-motion: pin 없이 2막 완성 상태만 표시.
+- **도입부 (`ApproachIntro`, CSS sticky + scrub, 스크롤 `--approach-intro-scroll`)**: `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 밝은 띠가 pivot 아래 한 줄로 줄었다가 사라진다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
+- **소개 (`ApproachStatement`, sticky)**: 촘촘한 모눈 위 왼쪽 큰 단어 `Approach`(마스크 업) + 오른쪽(col5) 작은 문단(단어 opacity) → 모눈이 걷히고 가운데 세로선만 남는다. santalarch 'Our Values / Quiet' 장면.
+- **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
+- reduced-motion: 도입부는 마지막 장면만 정적으로 표시.
 
 ### 4-2. PROFILE (light)
 - 좌측 col2~col4: 사진 (`profileImage`), **흑백(`filter: grayscale(1)`) 고정, hover 컬러 전환 없음** (사이트 주인 결정) — `10-team-photos.jpg` 톤.

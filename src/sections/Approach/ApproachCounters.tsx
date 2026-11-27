@@ -3,22 +3,26 @@ import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { gsap } from '../../lib/lenis'
 import styles from './ApproachCounters.module.css'
 
+/** 카운터 줄이 스크롤보다 빠르게 올라가는 정도 (자기 높이 대비 %) */
+const LIST_DRIFT = -25
+
 interface Counter {
   value: number
   label: string
 }
 
 interface Props {
-  label: string
   title: string
+  label: string
   counters: readonly Counter[]
 }
 
 /**
- * APPROACH 4막 (santalarch 'WE / SEE HEAR TOUCH FEEL'):
- * 왼쪽 큰 제목은 sticky, 오른쪽 큰 카운터 줄들이 스크롤로 지나가며 0에서 값까지 올라간다.
+ * APPROACH 'Play with' — santalarch 'WE / SEE HEAR TOUCH FEEL' 장면.
+ * 왼쪽 큰 제목은 화면 가운데에 머물고, 오른쪽 큰 카운터 줄들이 계단식으로 들여쓰기 된 채
+ * 스크롤보다 조금 빠르게 지나간다 (원본처럼 잘리면 라벨을 읽을 수 없어 오른쪽 절반에 맞춘 크기). 각 숫자는 화면에 들어올 때 0에서 값까지 올라간다.
  */
-export default function ApproachCounters({ label, title, counters }: Props) {
+export default function ApproachCounters({ title, label, counters }: Props) {
   const reduced = usePrefersReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
 
@@ -26,26 +30,33 @@ export default function ApproachCounters({ label, title, counters }: Props) {
     const root = ref.current
     if (reduced || !root) return
     const ctx = gsap.context(() => {
-      root.querySelectorAll<HTMLElement>('[data-counter]').forEach((row) => {
-        const num = row.querySelector<HTMLElement>('[data-value]')
-        const target = Number(num?.dataset.value)
-        if (!num || !Number.isFinite(target)) return
+      gsap.to('[data-list]', {
+        yPercent: LIST_DRIFT,
+        ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true },
+      })
+      gsap.from('[data-title-line]', {
+        yPercent: 105,
+        duration: 0.9,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: root, start: 'top 60%', once: true },
+      })
+
+      root.querySelectorAll<HTMLElement>('[data-value]').forEach((num) => {
+        const target = Number(num.dataset.value)
+        if (!Number.isFinite(target)) return
         const state = { n: 0 }
-        gsap
-          .timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } })
-          .from(row, { yPercent: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out' })
-          .to(
-            state,
-            {
-              n: target,
-              duration: 1.6,
-              ease: 'power2.out',
-              onUpdate: () => {
-                num.textContent = String(Math.round(state.n))
-              },
-            },
-            '<',
-          )
+        num.textContent = '0'
+        gsap.to(state, {
+          n: target,
+          duration: 1.6,
+          ease: 'power2.out',
+          onUpdate: () => {
+            num.textContent = String(Math.round(state.n))
+          },
+          scrollTrigger: { trigger: num, start: 'top 90%', once: true },
+        })
       })
     }, root)
     return () => ctx.revert()
@@ -53,18 +64,25 @@ export default function ApproachCounters({ label, title, counters }: Props) {
 
   return (
     <div ref={ref} className={`grid ${styles.counters}`}>
+      <span className={styles.centerLine} aria-hidden="true" />
+
       <div className={styles.side}>
-        <h2 className={styles.title}>{title}</h2>
+        <h2 className={styles.title}>
+          {title.split('\n').map((line, i) => (
+            <span key={i} className={styles.titleLine}>
+              <span className={styles.titleInner} data-title-line>
+                {line}
+              </span>
+            </span>
+          ))}
+        </h2>
         <p className={styles.label}>{label}</p>
       </div>
 
-      <ul className={styles.list}>
-        {counters.map((c) => (
-          <li key={c.label} className={styles.row} data-counter>
-            <span className={styles.value} data-value={c.value}>
-              {c.value}
-            </span>{' '}
-            <span>{c.label}</span>
+      <ul className={styles.list} data-list>
+        {counters.map((c, i) => (
+          <li key={c.label} className={styles.row} style={{ marginLeft: `calc(${i} * var(--approach-step))` }}>
+            <span data-value={c.value}>{c.value}</span> {c.label}
           </li>
         ))}
       </ul>

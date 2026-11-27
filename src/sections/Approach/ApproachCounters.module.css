@@ -1,5 +1,20 @@
 .counters {
+  position: relative;
   align-items: start;
+  overflow-x: clip;
+  font-size: var(--fs-giant);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-large);
+  line-height: 0.95;
+}
+
+.centerLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) + (var(--col-content) - 1) * var(--col-w));
+  width: var(--hairline);
+  background: var(--line-strong);
 }
 
 /* 왼쪽 제목·라벨: 카운터가 지나가는 동안 화면 가운데에 머문다 */
@@ -11,32 +26,38 @@
   height: 100svh;
   display: grid;
   grid-template-columns: subgrid;
-  align-content: center;
-  row-gap: var(--block-gap);
+  align-items: center;
 }
 
 .title {
   grid-column: 1 / -1;
   grid-row: 1;
-  font-size: var(--fs-counter);
-  font-weight: var(--fw-regular);
-  letter-spacing: var(--ls-large);
-  line-height: 1;
+  font-size: inherit;
+}
+
+.titleLine {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+}
+
+.titleInner {
+  display: block;
 }
 
 .label {
-  grid-column: 3 / -1;
-  grid-row: 2;
+  grid-column: 4 / -1;
+  grid-row: 1;
   font-size: var(--fs-caption);
+  letter-spacing: var(--ls-base);
+  line-height: 1;
 }
 
 .list {
   grid-column: var(--col-content) / var(--col-end);
   grid-row: 1;
-  /* 첫 줄이 화면 가운데쯤에서 시작해 마지막 줄이 가운데를 지나면 끝난다 */
-  padding-block: 40svh 30svh;
+  padding-block: 40svh 25svh;
   font-size: var(--fs-counter);
-  letter-spacing: var(--ls-large);
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
@@ -45,24 +66,27 @@
   white-space: nowrap;
 }
 
-.row + .row {
-  margin-top: 0.15em;
-}
-
 @media (max-width: 1024px) {
   .side {
     grid-column: 1 / -1;
-    position: static;
     height: auto;
+    position: static;
+    padding-top: var(--section-pad-top);
+    row-gap: var(--block-gap);
   }
 
   .label {
     grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .list {
     grid-column: 1 / -1;
     grid-row: 2;
     padding-block: var(--block-gap) var(--section-pad-bottom);
+  }
+
+  .centerLine {
+    display: none;
   }
 }

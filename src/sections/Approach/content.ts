@@ -15,8 +15,9 @@ export const APPROACH = {
 본질에 집중한 해석으로 고유한 콘셉트를 도출하고, 이를 콘텐츠와 오프라인 경험으로 구현합니다.
 발견에서 실행으로. 새로운 연결을 실질적인 브랜드 가치로 만듭니다.`,
 
-  countersLabel: 'Play with',
-  countersTitle: 'Connection',
+  /** santalarch 'WE'(큰 글자) · 'Our Approach'(작은 라벨) 자리 */
+  playTitle: 'Play\nwith',
+  playLabel: 'Connection',
   counters: [
     { value: 124, label: 'BRANDS' },
     { value: 117, label: 'CREATORS' },
