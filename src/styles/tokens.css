@@ -122,3 +122,11 @@ html[data-inverted] {
     background-color var(--dur-theme) var(--ease-out),
     color var(--dur-theme) var(--ease-out);
 }
+
+/* ── APPROACH ─────────────────────────────────────────────── */
+:root {
+  --fs-display: clamp(34px, 1rem + 6.4vw, 150px);   /* APPROACH 1~2막 큰 문구 */
+  --fs-counter: clamp(30px, 0.8rem + 5vw, 120px);   /* Play with 카운터 */
+  --fs-statement: clamp(44px, 1rem + 8vw, 180px);   /* 'Approach' 큰 단어 */
+  --approach-indent: 1.5em;                          /* 2막 둘째 줄 들여쓰기 */
+}

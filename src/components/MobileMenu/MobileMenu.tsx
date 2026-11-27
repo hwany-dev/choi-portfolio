@@ -3,7 +3,7 @@ import { useActiveSection } from '../../hooks/useActiveSection'
 import { startScroll, stopScroll } from '../../lib/lenis'
 import { menuOpen } from '../../lib/navigation'
 import { useGoToSection } from '../../hooks/useGoToSection'
-import { NAV_SECTIONS, type NavSectionId } from '../../lib/sections'
+import { NAV_SECTIONS, type SectionId } from '../../lib/sections'
 import PlusIcon from '../Nav/PlusIcon'
 import styles from './MobileMenu.module.css'
 
@@ -30,7 +30,7 @@ export default function MobileMenu() {
     }
   }, [open])
 
-  const go = (id: NavSectionId) => {
+  const go = (id: SectionId) => {
     menuOpen.set(false)
     requestAnimationFrame(() => goTo(id))
   }

@@ -1,0 +1,68 @@
+.counters {
+  align-items: start;
+}
+
+/* 왼쪽 제목·라벨: 카운터가 지나가는 동안 화면 가운데에 머문다 */
+.side {
+  grid-column: 1 / var(--col-content);
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: center;
+  row-gap: var(--block-gap);
+}
+
+.title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-size: var(--fs-counter);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-large);
+  line-height: 1;
+}
+
+.label {
+  grid-column: 3 / -1;
+  grid-row: 2;
+  font-size: var(--fs-caption);
+}
+
+.list {
+  grid-column: var(--col-content) / var(--col-end);
+  grid-row: 1;
+  /* 첫 줄이 화면 가운데쯤에서 시작해 마지막 줄이 가운데를 지나면 끝난다 */
+  padding-block: 40svh 30svh;
+  font-size: var(--fs-counter);
+  letter-spacing: var(--ls-large);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  white-space: nowrap;
+}
+
+.row + .row {
+  margin-top: 0.15em;
+}
+
+@media (max-width: 1024px) {
+  .side {
+    grid-column: 1 / -1;
+    position: static;
+    height: auto;
+  }
+
+  .label {
+    grid-column: 1 / -1;
+  }
+
+  .list {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-block: var(--block-gap) var(--section-pad-bottom);
+  }
+}

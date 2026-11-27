@@ -10,10 +10,10 @@ import styles from './Nav.module.css'
 
 /** 탭 시작 컬럼 (grid.css의 --col-nav-*) */
 const NAV_COLUMN: Record<NavSectionId, string> = {
-  home: 'var(--col-nav-home)',
-  profile: 'var(--col-nav-profile)',
+  approach: 'var(--col-nav-approach)',
   works: 'var(--col-nav-works)',
   'project-list': 'var(--col-nav-list)',
+  profile: 'var(--col-nav-profile)',
 }
 
 interface Props {

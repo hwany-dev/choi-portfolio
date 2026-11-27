@@ -1,0 +1,93 @@
+/* APPROACH 1~2막 — 화면 한 장을 붙잡아 두고(pin) 스크롤로 진행한다 */
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  font-size: var(--fs-display);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-large);
+  line-height: 1;
+}
+
+/* 두 스택은 같은 원점(stage 좌상단)을 갖는다 → offsetLeft/Top 을 그대로 비교할 수 있다 */
+.stack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+/* 1막: 블록 오른쪽 끝을 col5 끝선에 맞춘 오른쪽 정렬 */
+.lightStack {
+  align-items: flex-end;
+  padding-right: calc(var(--gutter) + (var(--cols) - 5) * var(--col-w));
+}
+
+.line {
+  display: block;
+  width: fit-content;
+  overflow: clip;
+  padding-bottom: 0.08em; /* 마스크가 g·p 디센더를 자르지 않게 */
+  white-space: nowrap;
+}
+
+.lineInner {
+  display: block;
+}
+
+/* 위·아래에서 pivot 줄을 향해 닫히는 검은 바 */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: var(--ink);
+}
+
+.barTop {
+  top: 0;
+}
+
+.barBottom {
+  bottom: 0;
+}
+
+/* 2막: 테마와 무관하게 ink 바탕 / paper 글자 (invert 시 함께 뒤집힌다) */
+.dark {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  color: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.darkStack {
+  align-items: flex-start;
+}
+
+.follow {
+  display: block;
+}
+
+.indent {
+  margin-left: var(--approach-indent);
+}
+
+/* reduced-motion: 움직임 없이 2막 완성 상태만 보여준다 */
+.stage[data-reduced='true'] .dark {
+  visibility: visible;
+  opacity: 1;
+}
+
+.stage[data-reduced='true'] .darkStack {
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .lightStack {
+    padding-right: var(--gutter);
+  }
+}

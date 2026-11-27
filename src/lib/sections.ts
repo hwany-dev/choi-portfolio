@@ -1,10 +1,11 @@
 /** 원페이지 섹션 정의 — 라벨은 하드코딩 허용 항목 (CLAUDE.md §12) */
 export const SECTIONS = [
-  { id: 'home', label: 'Home', theme: 'light', inNav: true },
-  { id: 'profile', label: 'Profile', theme: 'light', inNav: true },
+  // HOME은 탭 대신 + 심볼(맨 위로)로 이동한다
+  { id: 'home', label: 'Home', theme: 'light', inNav: false },
+  { id: 'approach', label: 'Approach', theme: 'light', inNav: true },
   { id: 'works', label: 'Works', theme: 'dark', inNav: true },
   { id: 'project-list', label: 'Project List', theme: 'dark', inNav: true },
-  // 푸터는 PROJECT LIST와 같은 어두운 테마로 이어진다 (끝에서 다시 밝아지지 않음)
+  { id: 'profile', label: 'Profile', theme: 'light', inNav: true },
   { id: 'footer', label: 'Footer', theme: 'dark', inNav: false },
 ] as const
 

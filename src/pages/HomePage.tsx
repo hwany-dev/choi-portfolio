@@ -4,12 +4,13 @@ import { usePageTheme } from '../hooks/usePageTheme'
 import { useScrollRestore } from '../hooks/useScrollRestore'
 import { SECTIONS } from '../lib/sections'
 import Home from '../sections/Home/Home'
+import Approach from '../sections/Approach/Approach'
 import Profile from '../sections/Profile/Profile'
 import Works from '../sections/Works/Works'
 import ProjectList from '../sections/ProjectList/ProjectList'
 import Footer from '../sections/Footer/Footer'
 
-/** 원페이지: HOME → PROFILE → WORKS → PROJECT LIST → FOOTER */
+/** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE → FOOTER */
 export default function HomePage() {
   const settings = useSiteSettings()
   const works = useWorks()
@@ -23,9 +24,10 @@ export default function HomePage() {
     <>
       <main>
         <Home />
-        <Profile />
+        <Approach />
         <Works initial={restored} />
         <ProjectList />
+        <Profile />
       </main>
       <Footer />
     </>

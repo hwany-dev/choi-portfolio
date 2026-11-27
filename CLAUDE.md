@@ -11,7 +11,7 @@
 
 | 용도 | URL | 가져올 것 |
 |---|---|---|
-| **메인 컨셉 (디자인·인터랙션 전부)** | https://santalarch.com/ (Awwwards SOTD) | §3 전체. **Philosophy처럼 스크롤 인터랙션만 보여주는 섹션은 만들지 않는다.** Services(가로 스크롤), Company(Working Worldwide)도 해당 없음. |
+| **메인 컨셉 (디자인·인터랙션 전부)** | https://santalarch.com/ (Awwwards SOTD) | §3 전체. Philosophy 도입부(문구 쌓임 → 바 전환 → 문구 교체)와 'WE SEE HEAR' 구간은 APPROACH(§4-1b)로 재해석한다 (의뢰, 2026-11-27). 3D 큐브·Door(WebGL)는 만들지 않는다. |
 | WORKS 그리드 | https://www.urbanplay.co.kr/PROJECT | 카테고리 탭 필터 |
 | WORKS 그리드 | https://our-labour.com/Index | 이미지 인덱스(캡션 최소) |
 | WORKS 상세 | https://www.urbanplay.co.kr/parkment_yh | 상단 대형 메인 이미지 → 타이틀 → 메타 → 이미지 나열 |
@@ -88,7 +88,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 3-6. 내비게이션 (`01`, `02` 참고)
 - 구조: 좌측 `+` 심볼(굵은 십자 아이콘, 클릭 = 맨 위로) + 탭 라벨들. 각 라벨은 **컬럼 시작선에 위치**하고, 라벨 아래 헤어라인 가로줄 + 라벨 시작점에 짧은 세로 tick.
-- 탭 배치(8컬럼 기준): `+` col1 / HOME col2 / PROFILE col4 / WORKS col6 / PROJECT LIST col8.
+- 탭 배치(8컬럼 기준): `+` col1(맨 위로 = HOME) / APPROACH col2 / WORKS col4 / PROJECT LIST col5 / PROFILE col6 (santalarch 배치, 2026-11-27). HOME은 탭이 없다.
 - **스크롤 진행 라인**: 헤어라인 위에 ink색 실선이 왼쪽 끝부터 **현재 스크롤 위치에 해당하는 탭의 tick까지** 늘어난다(scrub). 섹션 경계마다 다음 tick까지 이어서 증가. (`03`, `09`, `14` 캡처에서 라인이 점점 길어지는 것 확인)
 - HOME 첫 화면에서 내비는 **워드마크 바로 아래 문서 흐름 안**에 있다가, 스크롤로 상단에 닿으면 `position: sticky; top: 0`으로 고정.
 - 클릭 → `lenis.scrollTo('#works', { offset: -navHeight, duration: 1.2 })`. 진행 중 hash `history.replaceState` 갱신, 진입 시 hash 있으면 해당 섹션으로.
@@ -100,7 +100,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - santalarch 우하단 `Resolution 04 | 04` 처럼, 고정 소문구로 `{섹션명}  {현재} | {전체}` 표시 (예: `Works  03 | 04`). difference blend. mobile 숨김.
 
 ### 3-8. 섹션 전환 — 페이지 테마 크로스페이드
-- **santalarch의 바 확장·`+` 전환은 쓰지 않는다** (사이트 주인 결정, 2026-11-25). 멈추거나(pin) 화면을 덮는 연출 없음.
+- **섹션 사이에는 santalarch의 바 확장·`+` 전환을 쓰지 않는다** (사이트 주인 결정, 2026-11-25). 예외: APPROACH 내부 연출(§4-1b)만 화면을 붙잡고(pin) 바로 덮는다.
 - 섹션 경계가 화면 세로 가운데를 지나면 `html[data-theme]`가 그 섹션 테마로 바뀌고, 배경·글자색이 `--dur-theme`(0.8s, `--ease-out`) 동안 부드럽게 전환된다 (`usePageTheme` + `useActiveSection`).
 - 섹션 요소에는 `data-theme`를 두지 않는다 (배경을 칠하면 페이지 전환이 가려짐). 예외: 모바일 메뉴 오버레이.
 - `prefers-reduced-motion`이면 즉시 전환.
@@ -117,9 +117,10 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ```
 #home          HOME           light
-#profile       PROFILE        light
+#approach      APPROACH       light  (2막은 자체 ink 패널)
 #works         WORKS          dark
 #project-list  PROJECT LIST   dark
+#profile       PROFILE        light
 #footer        FOOTER         dark   (짧은 푸터, 내용 높이만큼)
 ```
 ※ FOOTER는 탭에는 없지만 santalarch 푸터 구성을 따라 페이지 끝에 둔다. CONTACT 섹션은 없음(§4-6).
@@ -136,6 +137,13 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 배경: 세로 그리드 라인 + 대각선 라인.
 - 스크롤 시 워드마크는 일반 스크롤로 사라지고, 카피는 살짝 위로 drift + opacity 감소.
 - 높이 `100svh`.
+
+### 4-1b. APPROACH (light) — 가이드 시트 01, santalarch Philosophy 도입부·Approach 구간
+- 문구는 `src/sections/Approach/content.ts`에 시트 원문 그대로 둔다 (의뢰인 확정 후 `settings/site`로 이전 예정).
+- **1~2막 (`ApproachIntro`, pin `+=320%`, scrub)**: 밝은 화면에 `Creative Bridges / Open / Possibilities`가 줄 단위 마스크로 올라와 col5 끝선 기준 오른쪽 정렬로 쌓인다 → 위·아래 ink 바가 마지막 줄(pivot)을 향해 닫힌다 → ink 패널로 바뀌며 pivot만 남는다 → pivot이 맨 윗줄로 올라가고 `Become`(들여쓰기) / `Experience`가 드러난다.
+- **3막 (`ApproachStatement`)**: 왼쪽 큰 단어 `Approach`(줄 reveal) + 오른쪽 소개 문단(단어 opacity scrub). santalarch 'Quiet' 화면 구도.
+- **4막 (`ApproachCounters`)**: 왼쪽 `Connection` + 소문구 `Play with` sticky, 오른쪽 큰 카운터(`124 BRANDS` …)가 지나가며 0 → 값 카운트업(1회). santalarch 'WE / SEE HEAR TOUCH FEEL' 구도.
+- reduced-motion: pin 없이 2막 완성 상태만 표시.
 
 ### 4-2. PROFILE (light)
 - 좌측 col2~col4: 사진 (`profileImage`), **흑백(`filter: grayscale(1)`) 고정, hover 컬러 전환 없음** (사이트 주인 결정) — `10-team-photos.jpg` 톤.
