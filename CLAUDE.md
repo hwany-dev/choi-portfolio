@@ -105,6 +105,10 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 섹션 요소에는 `data-theme`를 두지 않는다 (배경을 칠하면 페이지 전환이 가려짐). 예외: 모바일 메뉴 오버레이.
 - `prefers-reduced-motion`이면 즉시 전환.
 
+### 3-8b. 스크롤 연출 공통
+- 스크롤에 묶인 연출은 `scrub: SCRUB`(`lib/lenis.ts`, 0.8초) — 진행값이 스크롤을 부드럽게 늦게 쫓아가 santalarch처럼 미끄러지게 움직인다. `scrub: true`(즉시 추종)는 쓰지 않는다.
+- 무한 루프는 아래 방향(끝 → 맨 위)만. santalarch도 맨 위에서 위로는 넘어가지 않는다(2026-11-27 확인).
+
 ### 3-9. 텍스트 reveal
 - 섹션 소문구·설명: **단어 단위 opacity scrub** (0.15 → 1), 읽는 위치에 맞춰 왼→오 순서로 밝아짐 (`09`의 좌측 소문구).
 - 큰 타이틀: 줄 단위 마스크 슬라이드업 (y 100% → 0, 0.9s, `power3.out`), 1회.
@@ -141,7 +145,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 4-1b. APPROACH (light) — 가이드 시트 01, santalarch Philosophy 도입부·Approach 구간
 - 문구는 `src/sections/Approach/content.ts`에 시트 원문 그대로 둔다 (의뢰인 확정 후 `settings/site`로 이전 예정).
-- **도입부 (`ApproachIntro`, CSS sticky + scrub, 스크롤 `--approach-intro-scroll`)**: `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 밝은 띠가 pivot 아래 한 줄로 줄었다가 사라진다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
+- **도입부 (`ApproachIntro`, CSS sticky, 스크롤 `--approach-intro-scroll`)**: 진행률 하나로 모든 요소를 그리는 `render(p)` 방식 — 글자는 끝까지 멈추지 않고 오르고 띠·선·줄이 그 위에서 겹쳐 진행된다(단계 사이 정지 없음). 끝 15%는 완성 장면에 머문다. `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 밝은 띠가 pivot 아래 한 줄로 줄었다가 사라진다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
 - **소개 (`ApproachStatement`, sticky)**: 촘촘한 모눈 위 왼쪽 큰 단어 `Approach`(마스크 업) + 오른쪽(col5) 작은 문단(단어 opacity) → 모눈이 걷히고 가운데 세로선만 남는다. santalarch 'Our Values / Quiet' 장면.
 - **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
 - reduced-motion: 도입부는 마지막 장면만 정적으로 표시.
@@ -169,6 +173,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WE DO`가 일반 스크롤로 지나간 뒤 화면이 붙고, 키워드 줄(Operation / Marketing / Branding / Exhibition / Arts)이 왼쪽으로 흘러가며 col5에 온 키워드만 밝아진다(나머지 0.3). 활성 키워드 아래(col5~6) 사진이 위에서부터 드러나고 왼쪽(col1~2) 설명이 바뀐다. santalarch Services 재현.
   - 키워드·사진 클릭 → `worksFilterRequest`로 WORKS 필터를 켜고 필터 줄로 올라간다. 매핑: Operation→COMMUNITY, Marketing→BTL, Branding→POP UP, Exhibition→EXHIBITION, Arts→PERFORMANCE (`sections/WeDo/content.ts`, 시트 원문).
   - 사진: 해당 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 이미지 (전용 사진을 받으면 교체).
+  - 퇴장: 마지막 키워드 뒤 키워드 줄이 계속 왼쪽으로 흘러 흐려지고, 사진은 오른쪽부터 가늘어져 사라지고, 설명도 사라진 빈 화면 → 고정이 풀리며 PROJECT LIST가 올라온다.
   - 모바일·reduced-motion: 세로 목록.
 
 ### 4-4. WORKS 상세 `/works/:id` (light 기본, invert 적용)

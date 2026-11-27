@@ -5,6 +5,12 @@ import { SplitText } from 'gsap/SplitText'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
+/**
+ * 스크롤 연출의 추종 지연(초). 진행값이 스크롤 위치를 이만큼 늦게, 부드럽게 쫓아가
+ * santalarch처럼 미끄러지듯 움직인다 (ScrollTrigger scrub 값)
+ */
+export const SCRUB = 0.8
+
 /** 앵커 이동 duration (초) */
 export const SCROLL_DURATION = 1.2
 

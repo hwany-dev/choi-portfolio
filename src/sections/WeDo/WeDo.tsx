@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { normalizeCategory } from '../../data/parse'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap } from '../../lib/lenis'
+import { gsap, SCRUB } from '../../lib/lenis'
 import { worksFilterRequest } from '../../lib/worksFilter'
 import { WE_DO, type WeDoItem } from './content'
 import WeDoImage from './WeDoImage'
@@ -43,7 +43,7 @@ export default function WeDo() {
 
       const tl = gsap.timeline({
         defaults: { ease: 'power2.inOut', duration: 1 },
-        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB, invalidateOnRefresh: true },
       })
       tl.from('[data-image]:first-child', { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6 })
       for (let i = 1; i < items.length; i++) {
@@ -54,7 +54,15 @@ export default function WeDo() {
           .to(`[data-text]:nth-child(${i})`, { autoAlpha: 0, duration: 0.4 }, '<')
           .to(`[data-text]:nth-child(${i + 1})`, { autoAlpha: 1, duration: 0.4 }, '<0.5')
       }
-      tl.to({}, { duration: 0.4 })
+      // 퇴장: 키워드 줄이 계속 흘러 마지막 단어도 흐려지고, 사진은 오른쪽부터 가늘어져 사라지고, 설명도 사라진다
+      // → 빈 화면이 된 뒤 고정이 풀려 다음 섹션이 올라온다 (santalarch Services → Process)
+      const last = items.length - 1
+      tl.to('[data-track]', { x: () => offset(last) - words[last].offsetWidth * 1.5 }, '+=0.4')
+        .to(words[last], { opacity: DIM }, '<')
+        .to('[data-image]', { clipPath: 'inset(0% 100% 0% 0%)' }, '<')
+        .to(`[data-text]:nth-child(${items.length})`, { autoAlpha: 0, duration: 0.4 }, '<')
+        .to('[data-track]', { autoAlpha: 0, duration: 0.5 }, '-=0.3')
+        .to({}, { duration: 0.3 })
     }, root)
     return () => ctx.revert()
   }, [animated, items])
@@ -68,7 +76,7 @@ export default function WeDo() {
       </div>
 
       {animated ? (
-        <div ref={rootRef} className={styles.root} style={{ height: `calc(100svh + ${items.length} * var(--wedo-step-scroll))` }}>
+        <div ref={rootRef} className={styles.root} style={{ height: `calc(100svh + ${items.length + 1} * var(--wedo-step-scroll))` }}>
           <div className={`grid ${styles.stage}`}>
             <div className={styles.texts}>
               {items.map((item) => (

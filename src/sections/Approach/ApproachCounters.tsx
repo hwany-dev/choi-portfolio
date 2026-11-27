@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap } from '../../lib/lenis'
+import { gsap, SCRUB } from '../../lib/lenis'
 import styles from './ApproachCounters.module.css'
 
 /** 카운터 줄이 스크롤보다 빠르게 올라가는 정도 (자기 높이 대비 %) */
@@ -33,7 +33,7 @@ export default function ApproachCounters({ title, label, counters }: Props) {
       gsap.to('[data-list]', {
         yPercent: LIST_DRIFT,
         ease: 'none',
-        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
       })
       gsap.from('[data-title-line]', {
         yPercent: 105,

@@ -1,6 +1,6 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap } from '../../lib/lenis'
+import { gsap, SCRUB } from '../../lib/lenis'
 import styles from './ApproachStatement.module.css'
 
 /**
@@ -19,7 +19,7 @@ export default function ApproachStatement({ title, body }: { title: string; body
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root, start: 'top 40%', end: 'bottom bottom', scrub: true },
+          scrollTrigger: { trigger: root, start: 'top 40%', end: 'bottom bottom', scrub: SCRUB },
         })
         .from('[data-title]', { yPercent: 105, duration: 0.6, ease: 'power3.out' })
         .fromTo('[data-word]', { opacity: 0.15 }, { opacity: 1, duration: 1, stagger: 0.05 }, '<0.2')

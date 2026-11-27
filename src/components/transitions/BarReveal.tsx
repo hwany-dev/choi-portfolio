@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
-import { gsap } from '../../lib/lenis'
+import { gsap, SCRUB } from '../../lib/lenis'
 import type { SectionId } from '../../lib/sections'
 import styles from './BarReveal.module.css'
 
@@ -28,7 +28,7 @@ export default function BarReveal({ lines, next }: Props) {
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true },
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: SCRUB },
         })
         .fromTo('[data-bar]', { clipPath: 'inset(50% 49.85% 50% 49.85%)' }, { clipPath: 'inset(11% 49.85% 11% 49.85%)', duration: 0.3 })
         .to('[data-bar]', { clipPath: 'inset(0% 49.85% 0% 49.85%)', duration: 0.15 })
