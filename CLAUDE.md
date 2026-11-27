@@ -182,15 +182,12 @@ urbanplay 상세 구조 + santalarch 스타일:
 - 뒤로/`Back to Works` → 홈 WORKS 위치·필터·Load more 개수 복원 (sessionStorage).
 - 없는 id → "Project not found" + 홈 링크. 이미지 로딩 중 비율 유지 skeleton.
 
-### 4-5. PROJECT LIST (dark) — `09-process-list-style.jpg` 스타일
-- **`works` 컬렉션에서 파생** (시트 PROJECT LIST 65개 = WORKS 65개 동일 확인). 별도 컬렉션 없음.
-- 좌측 col2: 섹션 소문구(예: `Project List` / `2021 — 2026` / `65 projects`), 단어 단위 opacity scrub, 스크롤 동안 sticky.
-- 우측 col5~col8: 리스트. 연도 그룹(최신순), 그룹 시작에 연도(13px dim), 행 사이 헤어라인.
-  - 행: `Title`(`--fs-h3`, 2줄까지) + 우측 끝 `+`. 그 아래 작은 dim 텍스트 `Category · Client`.
-  - 화면 중앙에 가까운 행만 밝게(§3-9).
-  - hover: `+`가 45° 회전, 커서 옆에 해당 프로젝트 썸네일 작은 미리보기(desktop, 선택 구현).
-  - 클릭 → `/works/:id`.
-- mobile: 좌측 소문구는 리스트 위로, 행은 Title + `+`만.
+### 4-5. PROJECT LIST (dark) — 가이드 시트 03, santalarch Process 아코디언 (2026-11-27)
+- **`works` 컬렉션에서 파생**. 행 = 카테고리(`buildCategories` 순서), 큰 제목(두 줄 높이) + 오른쪽 `+`.
+- 행을 누르면 그 카테고리의 이력이 `연도  제목` 줄로 펼쳐진다(연도별 묶음, 묶음 사이 헤어라인). 줄 클릭 → `/works/:id`. 한 번에 하나만 열리고 첫 카테고리는 열린 채 시작. 열린 행의 `+`는 45° 회전.
+- 높이 애니메이션은 `grid-template-rows: 0fr → 1fr` (`--dur-accordion`). 화면 가운데에 가까운 행일수록 밝게(§3-9) 유지.
+- 좌측 col2 소문구(`Project List / 연도 범위 / N projects`) sticky 유지.
+- ⚠️ 시트 03의 TO-BE 이력은 works보다 많다(별도 이력 원본 "순서 재정렬본"). 원본을 받으면 별도 컬렉션으로 분리할지 결정.
 
 ### 4-6. CONTACT (light) + 무한 루프 — 가이드 시트 04, santalarch Contact·푸터
 - **CONTACT** (`sections/Contact`, 2026-11-27 의뢰로 추가): 왼쪽 밑줄 `Let's Talk`(mailto) + col5 Email(`settings/site.email`) / col6 Address / col8 Instagram(`Strangers. Now Friends.` — 링크는 `Now Friends.`에만, `instagramUrl`). 하단 줄 `© {올해} {siteTitle}` + `Back to the Intro`(APPROACH로 이동). 시트에만 있는 문구는 `sections/Contact/content.ts`.

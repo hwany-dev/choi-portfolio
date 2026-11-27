@@ -1,7 +1,7 @@
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useWorks } from '../../data/queries'
-import { formatCategory } from '../../data/parse'
+import { buildCategories, formatCategory, normalizeCategory } from '../../data/parse'
 import type { Work } from '../../data/types'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
@@ -31,6 +31,12 @@ function groupByYear(works: readonly Work[]): YearGroup[] {
   return groups
 }
 
+interface CategoryGroup {
+  key: string
+  label: string
+  years: YearGroup[]
+}
+
 function ThinPlus() {
   return (
     <svg className={styles.plus} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -39,7 +45,11 @@ function ThinPlus() {
   )
 }
 
-/** PROJECT LIST (§4-5, 09 캡처): works에서 파생한 텍스트 목록, 연도 그룹, 중앙 강조 */
+/**
+ * PROJECT LIST (가이드 시트 03, santalarch Process 아코디언).
+ * 카테고리 행(큰 제목 + '+')을 누르면 그 카테고리의 이력이 연도별 '연도  제목' 줄로 펼쳐진다.
+ * 한 번에 하나만 열리고, 첫 카테고리는 열린 채 시작한다. 화면 가운데에 가까운 행일수록 밝다.
+ */
 export default function ProjectList() {
   const { data: works, isPending, isError } = useWorks()
   const reduced = usePrefersReducedMotion()
@@ -47,7 +57,20 @@ export default function ProjectList() {
   const listRef = useRef<HTMLDivElement>(null)
   const sectionRef = useSectionRef('project-list')
 
-  const groups = useMemo(() => (works ? groupByYear(works) : []), [works])
+  const groups = useMemo<CategoryGroup[]>(
+    () =>
+      works
+        ? buildCategories(works).map((c) => ({
+            key: c.key,
+            label: formatCategory(c.label),
+            years: groupByYear(works.filter((w) => normalizeCategory(w.category) === c.key)),
+          }))
+        : [],
+    [works],
+  )
+  const [openKey, setOpenKey] = useState<string | null | undefined>(undefined) // undefined = 아직 고르지 않음 → 첫 카테고리
+  const open = openKey === undefined ? (groups[0]?.key ?? null) : openKey
+  const toggle = (key: string) => setOpenKey(open === key ? null : key)
   const years = works?.map((w) => w.year) ?? []
   const intro = works?.length
     ? `Project List\n${Math.min(...years)} — ${Math.max(...years)}\n${works.length} projects`
@@ -111,25 +134,43 @@ export default function ProjectList() {
         {isPending && <div className={styles.skeleton} />}
         {isError && <p className={styles.message}>프로젝트를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>}
 
-        {groups.map((g) => (
-          <div key={g.year} className={styles.group}>
-            <h3 className={styles.year}>{g.year}</h3>
-            <ul>
-              {g.works.map((w) => {
-                const meta = [formatCategory(w.category), w.client].filter(Boolean).join(' · ')
-                return (
-                  <li key={w.id} data-row className={styles.row}>
-                    <Link to={`/works/${w.id}`} className={styles.link} data-cursor="hover" onClick={onOpen}>
-                      <span className={styles.title}>{w.title}</span>
-                      <ThinPlus />
-                      <span className={styles.meta}>{meta}</span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        ))}
+        {groups.map((g) => {
+          const isOpen = open === g.key
+          const panelId = `project-list-${g.key.replace(/\s+/g, '-').toLowerCase()}`
+          return (
+            <div key={g.key} data-row className={styles.row} data-open={isOpen}>
+              <h3>
+                <button
+                  type="button"
+                  className={styles.head}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  data-cursor="hover"
+                  onClick={() => toggle(g.key)}
+                >
+                  <span className={styles.title}>{g.label}</span>
+                  <ThinPlus />
+                </button>
+              </h3>
+              <div id={panelId} className={styles.panel} inert={!isOpen}>
+                <div className={styles.panelInner}>
+                  {g.years.map((y) => (
+                    <ul key={y.year} className={styles.yearGroup}>
+                      {y.works.map((w) => (
+                        <li key={w.id}>
+                          <Link to={`/works/${w.id}`} className={styles.entry} onClick={onOpen}>
+                            <span className={styles.entryYear}>{w.year}</span>
+                            <span className={styles.entryTitle}>{w.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

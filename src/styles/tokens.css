@@ -61,6 +61,8 @@
   /* PROJECT LIST */
   --list-row-pad: clamp(16px, 2.4svh, 32px);
   --list-plus-size: clamp(14px, 1.2vw, 20px);
+  --list-year-w: 3em;            /* 이력 줄의 연도 칸 */
+  --dur-accordion: 0.7s;
 
 
   /* PROFILE */

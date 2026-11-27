@@ -26,70 +26,103 @@
   grid-row: 1;
 }
 
-.group + .group {
-  margin-top: var(--block-gap);
-}
-
-.year {
-  padding-bottom: 0.8em;
-  font-size: var(--fs-caption);
-  color: var(--fg-dim);
-}
-
 .row {
   border-top: var(--hairline) solid var(--line-strong);
-  opacity: var(--row-opacity, 1);
 }
 
-.group:last-child .row:last-child {
+.row:last-child {
   border-bottom: var(--hairline) solid var(--line-strong);
 }
 
-.link {
+/* 카테고리 행: 큰 제목 + 오른쪽 '+' (santalarch Process) */
+.head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--gutter);
-  row-gap: 0.5em;
+  width: 100%;
   padding-block: var(--list-row-pad);
+  text-align: left;
 }
 
 .title {
-  grid-column: 1;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+  min-height: calc(2em * var(--lh-large)); /* santalarch 행처럼 두 줄 높이를 확보 */
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-large);
   line-height: var(--lh-large);
 }
 
 .plus {
-  grid-column: 2;
-  grid-row: 1;
   width: var(--list-plus-size);
   height: var(--list-plus-size);
   margin-top: 0.35em;
   transition: transform 0.5s var(--ease-out);
 }
 
-.meta {
-  grid-column: 1 / -1;
-  font-size: var(--fs-caption);
-  color: var(--fg-dim);
-  line-height: 1.4;
+/* 열리면 '+'가 45° 돌아 '×'가 된다 */
+.row[data-open='true'] .plus,
+.head:hover .plus,
+.head:focus-visible .plus {
+  transform: rotate(45deg);
 }
 
-/* hover: 중앙 강조와 무관하게 밝게 + 회전 */
+/* 펼침: grid-template-rows 0fr → 1fr 로 높이 애니메이션 */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-accordion) var(--ease-out);
+}
+
+.row[data-open='true'] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.yearGroup {
+  padding-block: 0.6em;
+}
+
+.yearGroup + .yearGroup {
+  border-top: var(--hairline) solid var(--line);
+}
+
+.yearGroup:last-child {
+  padding-bottom: var(--list-row-pad);
+}
+
+/* 이력 한 줄: '연도  제목' */
+.entry {
+  display: grid;
+  grid-template-columns: var(--list-year-w) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  padding-block: 0.2em;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s;
+}
+
+.entryYear {
+  color: var(--fg-dim);
+}
+
+.yearGroup:hover .entry:not(:hover) {
+  opacity: 0.5;
+}
+
+.entry:hover .entryTitle,
+.entry:focus-visible .entryTitle {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+}
+
+/* hover·포커스: 중앙 강조와 무관하게 밝게 */
 .row:hover,
 .row:focus-within {
   opacity: 1 !important;
-}
-
-.link:hover .plus,
-.link:focus-visible .plus {
-  transform: rotate(45deg);
 }
 
 .skeleton {
@@ -113,9 +146,5 @@
   .list {
     grid-column: 1 / -1;
     grid-row: 2;
-  }
-
-  .meta {
-    display: none;
   }
 }
