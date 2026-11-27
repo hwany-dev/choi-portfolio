@@ -88,7 +88,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 3-6. 내비게이션 (`01`, `02` 참고)
 - 구조: 좌측 `+` 심볼(굵은 십자 아이콘, 클릭 = 맨 위로) + 탭 라벨들. 각 라벨은 **컬럼 시작선에 위치**하고, 라벨 아래 헤어라인 가로줄 + 라벨 시작점에 짧은 세로 tick.
-- 탭 배치(8컬럼 기준): `+` col1(맨 위로 = HOME) / APPROACH col2 / WORKS col4 / PROJECT LIST col5 / PROFILE col6 (santalarch 배치, 2026-11-27). HOME은 탭이 없다.
+- 탭 배치(8컬럼 기준): `+` col1(맨 위로 = HOME) / APPROACH col2 / WORKS col4 / PROJECT LIST col6 / PROFILE col7 / CONTACT col8 — santalarch의 Philosophy·Works·Process·Company·Contact 위치를 그대로 대응 (2026-11-27). HOME은 탭이 없다.
 - **스크롤 진행 라인**: 헤어라인 위에 ink색 실선이 왼쪽 끝부터 **현재 스크롤 위치에 해당하는 탭의 tick까지** 늘어난다(scrub). 섹션 경계마다 다음 tick까지 이어서 증가. (`03`, `09`, `14` 캡처에서 라인이 점점 길어지는 것 확인)
 - HOME 첫 화면에서 내비는 **워드마크 바로 아래 문서 흐름 안**에 있다가, 스크롤로 상단에 닿으면 `position: sticky; top: 0`으로 고정.
 - 클릭 → `lenis.scrollTo('#works', { offset: -navHeight, duration: 1.2 })`. 진행 중 hash `history.replaceState` 갱신, 진입 시 hash 있으면 해당 섹션으로.
@@ -100,7 +100,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - santalarch 우하단 `Resolution 04 | 04` 처럼, 고정 소문구로 `{섹션명}  {현재} | {전체}` 표시 (예: `Works  03 | 04`). difference blend. mobile 숨김.
 
 ### 3-8. 섹션 전환 — 페이지 테마 크로스페이드
-- **섹션 사이에는 santalarch의 바 확장·`+` 전환을 쓰지 않는다** (사이트 주인 결정, 2026-11-25). 예외: APPROACH 내부 연출(§4-1b)만 화면을 붙잡고(pin) 바로 덮는다.
+- 기본은 페이지 테마 크로스페이드. 2026-11-27 의뢰로 santalarch 전환을 다시 쓴다: APPROACH 내부 띠 전환(§4-1b), PROJECT LIST → PROFILE 사이 `+` 확장 전환(`components/transitions/PlusReveal`), 페이지 끝 무한 루프(§4-6).
 - 섹션 경계가 화면 세로 가운데를 지나면 `html[data-theme]`가 그 섹션 테마로 바뀌고, 배경·글자색이 `--dur-theme`(0.8s, `--ease-out`) 동안 부드럽게 전환된다 (`usePageTheme` + `useActiveSection`).
 - 섹션 요소에는 `data-theme`를 두지 않는다 (배경을 칠하면 페이지 전환이 가려짐). 예외: 모바일 메뉴 오버레이.
 - `prefers-reduced-motion`이면 즉시 전환.
@@ -120,10 +120,11 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 #approach      APPROACH       light  (2막은 자체 ink 패널)
 #works         WORKS          dark
 #project-list  PROJECT LIST   dark
+(+ 확장 전환)
 #profile       PROFILE        light
-#footer        FOOTER         dark   (짧은 푸터, 내용 높이만큼)
+#contact       CONTACT        light
+#footer        무한 루프 끝   dark → light (§4-6)
 ```
-※ FOOTER는 탭에는 없지만 santalarch 푸터 구성을 따라 페이지 끝에 둔다. CONTACT 섹션은 없음(§4-6).
 
 ### 4-1. HOME (`01-hero.jpg`, `02`)
 - 최상단: **워드마크 "Eunji Choi"** (`settings/site.siteTitle`, `text-transform: uppercase`로 `EUNJI CHOI`).
@@ -184,14 +185,10 @@ urbanplay 상세 구조 + santalarch 스타일:
   - 클릭 → `/works/:id`.
 - mobile: 좌측 소문구는 리스트 위로, 행은 Title + `+`만.
 
-### 4-6. FOOTER (light) — `14`, `15`
-- **CONTACT 섹션(Let's Talk·이메일·연락처)은 만들지 않는다** (사이트 주인 결정, 2026-11-25). 페이지 끝은 푸터만.
-- PROJECT LIST 바로 아래 이어지는 **내용 높이만큼의 짧은 푸터** (화면 한 장을 쓰지 않음, 사이트 주인 결정).
-- 우측 col8: `Back to top ↑` (Lenis로 맨 위).
-- 맨 아래: **거대 워드마크 `EUNJI CHOI`** (HOME과 동일 스타일, 하단이 화면 밖으로 잘림). 페이지 끝에 도달하며 아래에서 올라오는 마스크 reveal(scrub).
-- 워드마크 위 작은 줄: `© {올해} Eunji Choi`.
-
----
+### 4-6. CONTACT (light) + 무한 루프 — 가이드 시트 04, santalarch Contact·푸터
+- **CONTACT** (`sections/Contact`, 2026-11-27 의뢰로 추가): 왼쪽 밑줄 `Let's Talk`(mailto) + col5 Email(`settings/site.email`) / col6 Address / col8 Instagram(`Strangers. Now Friends.` — 링크는 `Now Friends.`에만, `instagramUrl`). 하단 줄 `© {올해} {siteTitle}` + `Back to the Intro`(APPROACH로 이동). 시트에만 있는 문구는 `sections/Contact/content.ts`.
+- **무한 루프** (`sections/LoopEnd`, id `footer`): 어두운 화면에 거대 워드마크가 아래에서 올라옴 → 가운데부터 밝은 띠가 벌어지며 히어로 복제 화면(`<Home mirror />`, 섹션 등록·모션·접근성 트리 없음)이 제자리로 올라옴 → 끝에 닿는 순간 `lenis.scrollTo(0, { immediate: true })`로 맨 위로 점프. 복제 화면이 보이는 동안 고정 내비는 `navSuppressed`로 숨긴다(복제 화면의 내비와 겹치지 않게). 루트 앞 절반은 `footer`(어두움), 뒤 절반은 `home`(밝음)으로 등록해 점프 전에 페이지 테마가 밝아진다.
+- reduced-motion: 루프 없이 어두운 워드마크 블록만.
 
 ## 5. 반응형 & 타이포
 
@@ -333,9 +330,9 @@ src/
   components/
     FixedLayer/        # body portal: Nav(sticky 이후), InvertToggle, Cursor, SectionIndicator
     Nav/, MobileMenu/, Wordmark/, GridLines/, SectionLabel/, WordReveal/, LineReveal/, Img/
-    transitions/       # BarExpandTransition, PlusExpandTransition
+    transitions/       # PlusReveal
   sections/
-    Home/, Profile/, Works/, ProjectList/, Footer/
+    Home/, Approach/, Works/, ProjectList/, Profile/, Contact/, LoopEnd/
   pages/
     HomePage.tsx, WorkDetailPage.tsx, NotFound.tsx
   styles/

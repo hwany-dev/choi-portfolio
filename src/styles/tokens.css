@@ -62,10 +62,6 @@
   --list-row-pad: clamp(16px, 2.4svh, 32px);
   --list-plus-size: clamp(14px, 1.2vw, 20px);
 
-  /* FOOTER */
-  --footer-pad-top: clamp(40px, 8svh, 96px);  /* PROJECT LIST 끝 ~ © 줄 사이 */
-  --footer-info-gap: clamp(20px, 4svh, 48px);
-  --footer-wordmark-crop: 22%;   /* 워드마크 높이 중 화면 밖으로 잘리는 비율 */
 
   /* PROFILE */
   --profile-ratio: 4 / 5;
@@ -135,4 +131,12 @@ html[data-inverted] {
   --approach-outdent: -0.15em;                       /* 도입부 셋째 줄 */
   --approach-grid-cell: calc(var(--col-w) / 6);      /* 'Quiet' 화면 모눈 크기 */
   --approach-step: 0.3em;                            /* 카운터 계단식 들여쓰기 */
+}
+
+/* ── 전환 · 무한 루프 ─────────────────────────────────────── */
+:root {
+  --plus-reveal-scroll: 120svh;  /* '+'가 화면을 덮는 데 쓰는 스크롤 길이 */
+  --plus-reveal-size: 6vmin;     /* 시작 크기 기준 (scale 0 → 덮을 때까지) */
+  --loop-scroll: 150svh;         /* 끝 화면이 붙어 있는 스크롤 길이 */
+  --contact-pad-bottom: calc(var(--gutter) * 3.5);
 }

@@ -1,0 +1,37 @@
+.root {
+  position: relative;
+  height: calc(100svh + var(--plus-reveal-scroll));
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.plus {
+  display: block;
+  width: var(--plus-reveal-size);
+  height: var(--plus-reveal-size);
+}
+
+.plus svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 뒤쪽 절반: 다음 섹션 테마로 미리 넘어가는 구간 */
+.nextZone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  pointer-events: none;
+}

@@ -1,0 +1,105 @@
+/* santalarch Contact: 화면 한 장. 'Let's Talk'와 연락처는 가운데 가로선 아래, 정보 줄은 맨 아래 */
+.contact {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  grid-template-rows: 1fr auto 1fr auto;
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--contact-pad-bottom); /* 우하단 섹션 표시와 겹치지 않게 */
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+}
+
+.title {
+  grid-row: 2;
+  grid-column: 1 / var(--col-content);
+  align-self: start;
+  width: fit-content;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-large);
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
+
+.item {
+  grid-row: 2;
+  align-self: start;
+}
+
+.item dt {
+  color: var(--fg-dim);
+  margin-bottom: 0.6em;
+}
+
+.email {
+  grid-column: var(--col-content) / span 1;
+}
+
+.address {
+  grid-column: calc(var(--col-content) + 1) / span 2;
+}
+
+.instagram {
+  grid-column: var(--col-aside) / -1;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.25em;
+}
+
+.bottom {
+  grid-row: 4;
+  grid-column: var(--col-content) / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gutter);
+}
+
+.copyright {
+  color: var(--fg-dim);
+}
+
+.toIntro {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 1024px) {
+  .contact {
+    grid-template-rows: 1fr auto auto auto 1fr auto;
+    row-gap: var(--block-gap);
+  }
+
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .email,
+  .address,
+  .instagram {
+    grid-column: 1 / -1;
+  }
+
+  .email {
+    grid-row: 3;
+  }
+
+  .address {
+    grid-row: 4;
+  }
+
+  .instagram {
+    grid-row: 5;
+  }
+
+  .bottom {
+    grid-row: 6;
+    grid-column: 1 / -1;
+  }
+}

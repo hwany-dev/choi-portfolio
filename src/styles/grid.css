@@ -7,11 +7,13 @@
   /* 1컬럼 폭 (100vw 기준 — 스크롤바 보정이 필요하면 JS에서 덮어쓴다) */
   --col-w: calc((100vw - 2 * var(--gutter)) / var(--cols));
 
-  /* 내비 탭 시작 컬럼 (santalarch 배치: 첫 탭 col2, 나머지는 col4부터 한 칸씩) */
+  /* 내비 탭 시작 컬럼 — santalarch 배치를 그대로 대응
+     (Philosophy 2 / Works 4 / Services 5 / Process 6 / Company 7 / Contact 8) */
   --col-nav-approach: 2;
   --col-nav-works: 4;
-  --col-nav-list: 5;
-  --col-nav-profile: 6;
+  --col-nav-list: 6;
+  --col-nav-profile: 7;
+  --col-nav-contact: 8;
 
   --col-label: 2;       /* 소문구, 태그라인, 메타 라벨 */
   --col-content: 5;     /* 카피, 본문, 리스트, 연락처, 메타 값 */

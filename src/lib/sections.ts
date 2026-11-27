@@ -6,6 +6,7 @@ export const SECTIONS = [
   { id: 'works', label: 'Works', theme: 'dark', inNav: true },
   { id: 'project-list', label: 'Project List', theme: 'dark', inNav: true },
   { id: 'profile', label: 'Profile', theme: 'light', inNav: true },
+  { id: 'contact', label: 'Contact', theme: 'light', inNav: true },
   { id: 'footer', label: 'Footer', theme: 'dark', inNav: false },
 ] as const
 

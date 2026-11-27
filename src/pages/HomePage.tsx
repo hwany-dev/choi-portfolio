@@ -8,9 +8,11 @@ import Approach from '../sections/Approach/Approach'
 import Profile from '../sections/Profile/Profile'
 import Works from '../sections/Works/Works'
 import ProjectList from '../sections/ProjectList/ProjectList'
-import Footer from '../sections/Footer/Footer'
+import Contact from '../sections/Contact/Contact'
+import LoopEnd from '../sections/LoopEnd/LoopEnd'
+import PlusReveal from '../components/transitions/PlusReveal'
 
-/** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE → FOOTER */
+/** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE → CONTACT → (무한 루프) */
 export default function HomePage() {
   const settings = useSiteSettings()
   const works = useWorks()
@@ -27,9 +29,11 @@ export default function HomePage() {
         <Approach />
         <Works initial={restored} />
         <ProjectList />
+        <PlusReveal next="profile" />
         <Profile />
+        <Contact />
       </main>
-      <Footer />
+      <LoopEnd />
     </>
   )
 }

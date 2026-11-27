@@ -8,8 +8,13 @@ import Nav from '../../components/Nav/Nav'
 import Wordmark from '../../components/Wordmark/Wordmark'
 import styles from './Home.module.css'
 
+interface Props {
+  /** 무한 루프 끝의 복제 화면: 같은 모양, 섹션 등록·모션·접근성 트리 없음 */
+  mirror?: boolean
+}
+
 /** HOME (§4-1, 01·02 캡처) */
-export default function Home() {
+export default function Home({ mirror = false }: Props) {
   const { data: settings, isError } = useSiteSettings()
   const reduced = usePrefersReducedMotion()
   const sectionEl = useRef<HTMLElement | null>(null)
@@ -18,9 +23,9 @@ export default function Home() {
   const sectionRef = useCallback(
     (el: HTMLElement | null) => {
       sectionEl.current = el
-      return register(el)
+      return mirror ? undefined : register(el)
     },
-    [register],
+    [register, mirror],
   )
 
   const ready = Boolean(settings)
@@ -28,7 +33,7 @@ export default function Home() {
   useLayoutEffect(() => {
     const section = sectionEl.current
     const content = contentEl.current
-    if (!ready || reduced || !section || !content) return
+    if (mirror || !ready || reduced || !section || !content) return
     const ctx = gsap.context(() => {
       // 로드 시: 소문구·카피·스크롤 큐가 워드마크 뒤를 이어 올라온다
       gsap.from(content.querySelectorAll('[data-reveal]'), {
@@ -48,19 +53,25 @@ export default function Home() {
       })
     }, section)
     return () => ctx.revert()
-  }, [ready, reduced])
+  }, [ready, reduced, mirror])
 
   return (
-    <section id="home" ref={sectionRef} className={styles.home}>
+    <section
+      id={mirror ? undefined : 'home'}
+      ref={sectionRef}
+      className={styles.home}
+      aria-hidden={mirror || undefined}
+      inert={mirror}
+    >
       <GridLines diagonal />
 
       {settings?.siteTitle ? (
-        <Wordmark as="h1" text={settings.siteTitle} reveal />
+        <Wordmark as={mirror ? 'p' : 'h1'} text={settings.siteTitle} reveal={!mirror} />
       ) : (
         <div className={styles.wordmarkSkeleton} />
       )}
 
-      <Nav variant="inline" />
+      <Nav variant={mirror ? 'mirror' : 'inline'} />
 
       <div ref={contentEl} className={`grid ${styles.content}`}>
         {settings?.heroTagline && (

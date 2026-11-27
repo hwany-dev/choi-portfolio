@@ -1,0 +1,58 @@
+.root {
+  position: relative;
+  height: calc(100svh + var(--loop-scroll));
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* 히어로 복제: 실제 히어로와 같은 밝은 바탕 */
+.mirror {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 위·아래 어두운 패널: 같은 워드마크를 겹쳐 그리고 clip-path 로 가운데부터 벌어진다 */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.darkWordmark {
+  overflow: clip;
+}
+
+/* 페이지 테마 전환 구간: 앞 절반 어두움(footer), 뒤 절반 밝음(home) */
+.darkZone,
+.lightZone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  pointer-events: none;
+}
+
+.darkZone {
+  top: 0;
+}
+
+.lightZone {
+  bottom: 0;
+}
+
+.static {
+  padding-block: var(--section-pad-top) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: clip;
+}

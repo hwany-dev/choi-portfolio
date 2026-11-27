@@ -4,6 +4,8 @@ import type { SectionId } from './sections'
 
 /** 문서 흐름 안의 내비가 화면 상단에 닿았는가 → 고정 내비(FixedLayer) 표시 */
 export const navPinned = createStore(false)
+/** 무한 루프 끝 화면(히어로 복제)이 보이는 동안 고정 내비를 숨긴다 — 복제 화면의 내비와 겹치지 않게 */
+export const navSuppressed = createStore(false)
 /** 모바일 풀스크린 메뉴 */
 export const menuOpen = createStore(false)
 
