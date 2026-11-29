@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
-import { normalizeCategory } from '../../data/parse'
 import { useSectionRef } from '../../hooks/useActiveSection'
 import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { gsap } from '../../lib/lenis'
-import { worksFilterRequest } from '../../lib/worksFilter'
-import { WE_DO, type WeDoItem } from './content'
+import { WE_DO } from './content'
+import { openCategory } from './openCategory'
+import WeDoSwipe from './WeDoSwipe'
 import WeDoImage from './WeDoImage'
 import styles from './WeDo.module.css'
 
@@ -12,11 +12,6 @@ import styles from './WeDo.module.css'
 const ENTER_SCALE = 1.5
 /** 칸 사이 간격 (창 너비 비율, santalarch 5vw / 25vw) */
 const GAP = 0.2
-
-/** 키워드·사진 클릭 → 위 WORKS 그리드로 올라가 해당 카테고리 필터를 켠다 */
-function openCategory(item: WeDoItem) {
-  worksFilterRequest.set(normalizeCategory(item.category))
-}
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
 
@@ -26,16 +21,17 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
  * 창 안의 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹친다).
  * 사진은 1.5배 크기로 들어와 창 왼쪽에 닿으며 1배가 되고 그 자리에 멈춰, 다음 사진이 그 위로 밀려 들어와 쌓인다.
  * 마지막 사진이 닿은 뒤에는 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다.
- * 모바일·reduced-motion은 세로 목록.
+ * 1024px 미만·reduced-motion 은 손으로 넘기는 캐러셀(WeDoSwipe).
  */
 export default function WeDo() {
   const reduced = usePrefersReducedMotion()
-  const mobile = useMediaQuery('(max-width: 768px)')
+  // santalarch 처럼 1024px 이상에서만 스크롤 캐러셀, 그 아래는 손으로 넘기는 캐러셀
+  const wide = useMediaQuery('(min-width: 1024px)')
   const rootRef = useRef<HTMLDivElement>(null)
   const windowRef = useRef<HTMLDivElement>(null)
   const sectionRef = useSectionRef('works') // WORKS의 연장 — 내비·인디케이터는 Works 유지
   const items = WE_DO.items
-  const animated = !reduced && !mobile
+  const animated = !reduced && wide
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -167,19 +163,7 @@ export default function WeDo() {
           </div>
         </div>
       ) : (
-        <ul className={`grid ${styles.list}`}>
-          {items.map((item) => (
-            <li key={item.keyword} className={styles.listItem}>
-              <button type="button" className={styles.listWord} onClick={() => openCategory(item)}>
-                {item.keyword}
-              </button>
-              <p className={styles.listText}>{item.text}</p>
-              <button type="button" className={styles.listImage} tabIndex={-1} aria-hidden="true" onClick={() => openCategory(item)}>
-                <WeDoImage category={item.category} imgClassName={styles.img} />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <WeDoSwipe />
       )}
     </section>
   )
