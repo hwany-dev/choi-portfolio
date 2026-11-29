@@ -1,7 +1,13 @@
 # Eunji Choi 사이트 관리 가이드
 
-사이트의 글과 사진은 전부 **Firebase 콘솔**에서 바꿉니다.
-코드를 고치거나 다시 배포할 필요는 없습니다. **저장하고 사이트를 새로고침하면 바로 반영됩니다.**
+사이트의 글과 사진은 두 곳에 있습니다.
+
+| 어디서 | 무엇을 | 반영 |
+|---|---|---|
+| **Firebase 콘솔** (1~9장) | 프로젝트(WORKS·PROJECT LIST·상세), 사진, 홈 문구, 프로필, 이메일·인스타그램 | 저장 후 새로고침하면 **바로** |
+| **코드 파일** (10장) | APPROACH 문구·숫자, WORKS 키워드 줄, CONTACT 문구 | 파일 수정 후 **다시 배포**해야 반영 |
+
+자주 바뀌는 프로젝트·사진은 전부 콘솔에서 바꿀 수 있습니다. 코드 파일 문구는 자주 바뀌지 않는 소개 문장들입니다.
 
 - 사이트 주소: https://choi-portfolio-98f6a.web.app
 - Firebase 콘솔: https://console.firebase.google.com/project/choi-portfolio-98f6a
@@ -17,9 +23,9 @@
 
 | 콘솔 위치 | 사이트에서 바뀌는 곳 |
 |---|---|
-| Firestore → `settings` → `site` 문서 | 홈 문구, 프로필, 인스타그램 링크 |
+| Firestore → `settings` → `site` 문서 | 홈 문구, 프로필, 이메일, 인스타그램 링크 |
 | Firestore → `works` 컬렉션 (프로젝트 1개 = 문서 1개) | WORKS 그리드, PROJECT LIST, 프로젝트 상세 페이지 |
-| Storage → `works/문서ID/` 폴더 | 그 프로젝트의 사진 |
+| Storage → `works/문서ID/` 폴더 | 그 프로젝트의 사진 (WORKS 키워드 줄의 사진에도 쓰임 — 10장) |
 | Storage → `profile/profile.jpg` | 프로필 사진 |
 
 프로젝트 하나를 추가하면 WORKS·PROJECT LIST·상세 페이지에 **한 번에** 반영됩니다.
@@ -134,12 +140,12 @@ Firestore → `settings` → `site` 문서에서 값만 바꾸면 됩니다.
 | `siteTitle` | 홈 맨 위와 페이지 맨 아래의 큰 이름 (자동으로 대문자 표시) |
 | `heroTagline` | 홈 왼쪽 작은 두 줄 (비우면 숨김). 줄바꿈은 `\n` |
 | `heroCopy` | 홈 오른쪽 큰 문구 3~4줄. 줄바꿈은 `\n` |
-| `profileName` | 프로필 이름 |
-| `profileRole` | 프로필 직함 |
-| `profileBio` | 프로필 소개글. 문단 나누기는 `\n` |
+| `profileName` | 프로필 사진 아래 이름 (흰 글씨) |
+| `profileRole` | 이름 아래 직함 (회색 글씨) |
+| `profileBio` | 프로필 화면 위쪽 가운데 소개글. 문단 나누기는 `\n` |
 | `profileImage` | `profile/profile.jpg` 그대로 두기 (사진은 Storage에서 교체) |
-| `instagramUrl` | 프로필 소개 위의 `Instagram ↗` 링크 (비우면 숨김) |
-| `email` | 현재 사이트에 표시되지 않음 |
+| `instagramUrl` | 프로필 직함 아래 `Instagram ↗` 링크, CONTACT의 `Now Friends.` 링크 (비우면 숨김) |
+| `email` | CONTACT의 이메일 주소와 `Let's Talk` 메일 링크 |
 
 - **프로필 사진 교체**: Storage → `profile` 폴더 → 기존 `profile.jpg` 삭제 → 새 사진을 `profile.jpg` 이름으로 업로드.
   사이트에서 자동으로 흑백으로 보입니다.
@@ -177,3 +183,56 @@ Firestore → `settings` → `site` 문서에서 값만 바꾸면 됩니다.
 | 줄바꿈이 안 돼요 | 입력칸에 `\n`을 썼는지 |
 
 그래도 안 되면 **문서 ID와 화면 캡처**를 사이트 관리자에게 보내주세요.
+
+---
+
+## 10. 코드 파일에서 바꾸는 문구 (수정 후 배포 필요)
+
+아래 문구는 콘솔이 아니라 코드 파일에 들어 있습니다. 파일을 열어 **따옴표 안의 글자만** 바꾸고 배포합니다.
+
+- 따옴표(`'…'`, `` `…` ``)와 쉼표, 괄호는 지우지 마세요. 글자만 바꿉니다.
+- 문장 안에 작은따옴표(`'`)가 들어가면 그 줄은 큰따옴표(`"…"`)로 감싸세요. 예: `"Let's Talk"`
+- 바꾼 뒤 `npm run build`가 오류 없이 끝나는지 확인하고 `npm run deploy`로 배포합니다.
+
+### 10-1. APPROACH — `src/sections/Approach/content.ts`
+
+| 항목 | 사이트에서 |
+|---|---|
+| `lead` | 첫 화면 다음에 올라오는 큰 문구 줄들 (`Creative Bridges`, `Open`) |
+| `pivot` | 띠 전환에서 남는 마지막 줄 (`Possibilities`) |
+| `follow` | 어두운 화면에서 이어지는 줄 (`Become`, `Experience`) |
+| `title` | 모눈 화면의 큰 단어 (`Approach`) |
+| `body` | 그 옆 작은 문단. 줄바꿈은 그대로 Enter |
+| `playTitle` | 숫자 화면 왼쪽 큰 제목 (`Play` / `with`, 줄바꿈은 `\n`) |
+| `playLabel` | 그 옆 작은 라벨 (`Connection`) |
+| `counters` | 숫자 줄. `value`는 숫자(따옴표 없이), `label`은 글자. 줄을 더하거나 빼도 됩니다 |
+
+### 10-2. WORKS 키워드 줄 — `src/sections/WeDo/content.ts`
+
+| 항목 | 사이트에서 |
+|---|---|
+| `title` | 키워드 줄 위의 큰 제목 (`WORKS`) |
+| `keyword` | 흘러가는 키워드 (`Operation`, `Marketing` …) |
+| `text` | 키워드가 창에 들어올 때 왼쪽에 나오는 설명 |
+| `category` | 키워드를 누르면 켜지는 WORKS 필터. Firestore `category` 값과 같은 철자로 (`COMMUNITY`, `BTL`, `POP UP`, `EXHIBITION`, `PERFORMANCE`) |
+
+**키워드 줄의 사진은 콘솔에서 정해집니다.** 그 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 사진(`00.jpg`)이 자동으로 쓰입니다. 사진을 바꾸고 싶으면 그 프로젝트의 `00.jpg`를 바꾸거나, 사진 있는 새 프로젝트를 추가하세요. 사진이 있는 프로젝트가 하나도 없는 카테고리는 사진 없이 지나갑니다.
+
+### 10-3. CONTACT — `src/sections/Contact/content.ts`
+
+| 항목 | 사이트에서 |
+|---|---|
+| `title` | 왼쪽 큰 밑줄 문구 (`Let's Talk`) |
+| `address` | 주소 (`Seoul, South Korea`) |
+| `instagramLead` / `instagramLinkText` | `Strangers.` / `Now Friends.` — 링크는 뒤쪽에만 걸립니다 |
+| `backToIntro` | 맨 아래 처음으로 돌아가는 버튼 문구 |
+
+이메일 주소와 인스타그램 주소 자체는 콘솔 `settings/site`의 `email`, `instagramUrl`에서 바꿉니다 (6장).
+
+### 10-4. 그 밖의 고정 문구
+
+| 문구 | 파일 |
+|---|---|
+| 바 전환 가운데 `Featured / Projects` | `src/pages/HomePage.tsx`의 `FEATURED_LABEL` |
+| 섹션 이름 (`Approach`, `Works`, `Project List`, `Profile`, `Contact`) | `src/lib/sections.ts`의 `label` |
+
