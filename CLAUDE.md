@@ -49,7 +49,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 폰트
   - 워드마크(HOME 타이틀·푸터): **Archivo Variable, wdth 125 / wght 900** (`@fontsource-variable/archivo`의 wdth 포함 버전). santalarch 워드마크처럼 굵고 넓은 그로테스크.
   - 그 외 전부: **Helvetica** (santalarch 와 같은 서체, 시스템 설치본 — 폰트 파일은 배포하지 않음, Windows 는 Arial). 한글 글리프는 **Pretendard Variable** 로 넘어간다. 큰 문구 `--ls-display -0.05em / --lh-display 0.88`, 가장 큰 단어 `--ls-giant -0.1em / --lh-giant 0.87` (santalarch 실측).
-- 배포: **Firebase Hosting** (SPA rewrite)
+- 배포: **Firebase Hosting** (SPA rewrite). 사이트 두 개(`choiieve.web.app`, `choi-portfolio-98f6a.web.app`)에 같은 빌드를 올린다 (`firebase.json` hosting 배열)
 
 패키지는 최신 안정 버전. 새 의존성은 꼭 필요할 때만.
 
@@ -73,7 +73,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 좌하단 고정 `invert color` (소문자, 13px, 밑줄, `i` 위 점 대신 작은 원형 dot을 앞에 둔 santalarch 스타일 — `01-hero.jpg` 참고).
 - 동작: `html[data-inverted]`에서 `--paper` ↔ `--ink` 값을 맞바꾼다 → 모든 섹션 테마가 함께 뒤집힘(light 섹션은 어두워지고 dark 섹션은 밝아짐). 사진은 그대로.
   - `filter: invert()`는 쓰지 않는다.
-- `localStorage` 저장, 초기값은 `prefers-color-scheme: dark`면 inverted. **FOUC 방지**: `index.html` `<head>` 인라인 스크립트에서 먼저 세팅. `<meta name="theme-color">` 갱신.
+- `localStorage` 저장. 초기값은 **항상 반전 없음** — 기기의 다크 모드를 따르지 않는다(의뢰인 디자인 색 고정, 2026-11-29). 방문자가 직접 켰을 때만 반전되고 그 선택을 기억한다. **FOUC 방지**: `index.html` `<head>` 인라인 스크립트에서 먼저 세팅. `<meta name="theme-color">` 갱신.
 - 전환: `background-color, color` 0.8s (`--dur-theme`, 섹션 테마 전환과 같은 값).
 
 ### 3-4. 고정 UI 레이어 (`mix-blend-mode: difference`)
