@@ -3,7 +3,7 @@
  * category: 클릭 시 WORKS에서 켤 카테고리 (works.category 값, 대소문자 무관)
  */
 export const WE_DO = {
-  title: 'WE DO',
+  title: 'WORKS', // 의뢰인 요청(2026-11-29): 'WE DO' → 'WORKS'
   items: [
     { keyword: 'Operation', text: 'End-to-end execution turning complex plans into seamless reality.', category: 'COMMUNITY' },
     { keyword: 'Marketing', text: 'Strategic brand stories translated into impactful cultural moments.', category: 'BTL' },

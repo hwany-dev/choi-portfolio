@@ -54,7 +54,7 @@ function ThinPlus() {
 /**
  * PROJECT LIST (가이드 시트 03, santalarch Process 아코디언).
  * 카테고리 행(큰 제목 + '+')을 누르면 그 카테고리의 이력이 연도별 '연도  제목' 줄로 펼쳐진다.
- * 한 번에 하나만 열리고, 첫 카테고리는 열린 채 시작한다. 화면 가운데에 가까운 행일수록 밝다.
+ * 모든 카테고리가 펼쳐진 채 시작하고 각각 따로 접고 펼 수 있다. 화면 가운데에 가까운 행일수록 밝다.
  */
 export default function ProjectList() {
   const { data: works, isPending, isError } = useWorks()
@@ -74,12 +74,17 @@ export default function ProjectList() {
         : [],
     [works],
   )
-  const [openKey, setOpenKey] = useState<string | null | undefined>(undefined) // undefined = 아직 고르지 않음 → 첫 카테고리
-  const open = openKey === undefined ? (groups[0]?.key ?? null) : openKey
+  // 의뢰인 요청(2026-11-29): 모든 카테고리가 펼쳐진 채 시작하고, 각각 따로 접고 펼 수 있다.
+  // 접은 것만 기억하므로 새 카테고리도 펼쳐진 채 나타난다
+  const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
   const toggle = (key: string, head: HTMLElement) => {
     // 위 카테고리가 접히는 동안 누른 제목이 끌려 올라가지 않게 제자리에 붙잡는다 (패널 전환 시간 + 여유)
     if (!reduced) holdInPlace(head, accordionMs(head) + 100)
-    setOpenKey(open === key ? null : key)
+    setClosed((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(key)) next.add(key)
+      return next
+    })
   }
   const years = works?.map((w) => w.year) ?? []
   const intro = works?.length
@@ -145,7 +150,7 @@ export default function ProjectList() {
         {isError && <p className={styles.message}>프로젝트를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>}
 
         {groups.map((g) => {
-          const isOpen = open === g.key
+          const isOpen = !closed.has(g.key)
           const panelId = `project-list-${g.key.replace(/\s+/g, '-').toLowerCase()}`
           return (
             <div key={g.key} data-row className={styles.row} data-open={isOpen}>

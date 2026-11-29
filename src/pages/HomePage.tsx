@@ -17,7 +17,7 @@ import WeDo from '../sections/WeDo/WeDo'
 /** 바 전환 가운데 라벨 (가이드 시트 02) */
 const FEATURED_LABEL = ['Featured', 'Projects'] as const
 
-/** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE → CONTACT → (무한 루프) */
+/** 원페이지: HOME → APPROACH → WORKS → PROJECT LIST → PROFILE(어두움) → '+' 전환 → CONTACT → (무한 루프) */
 export default function HomePage() {
   const settings = useSiteSettings()
   const works = useWorks()
@@ -36,8 +36,8 @@ export default function HomePage() {
         <Works initial={restored} />
         <WeDo />
         <ProjectList />
-        <PlusReveal next="profile" />
         <Profile />
+        <PlusReveal next="contact" />
         <Contact />
       </main>
       <LoopEnd />

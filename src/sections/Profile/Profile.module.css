@@ -1,8 +1,10 @@
+/* PROFILE — santalarch Company: 어두운 화면, 위쪽 가운데 소개글, 그 아래 가운데 사진 한 장 */
 .profile {
   position: relative;
   isolation: isolate;
   align-content: start;
-  row-gap: var(--block-gap);
+  justify-items: center;
+  row-gap: var(--profile-gap);
   min-height: 100svh;
   padding-top: var(--section-pad-top);
   padding-bottom: var(--section-pad-bottom);
@@ -10,17 +12,30 @@
 
 .label {
   grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
-.photoCol {
+/* ① 가운데 두 칸(col4~5)에 작은 소개글, 가운데 정렬 */
+.bio {
   grid-row: 2;
-  /* 사진 오른쪽 끝이 컬럼선에 붙지 않게 한 거터만큼 띄움 */
-  padding-right: var(--gutter);
+  grid-column: 4 / span 2;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-base);
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* ② 사진 한 장: 한 칸 너비로 화면 가운데 (col4~5 경계 중심) */
+.card {
+  grid-row: 3;
+  grid-column: 4 / span 2;
+  width: var(--col-w);
+  margin: 0;
 }
 
 .photoWrap {
-  /* 컬럼 폭을 채우되 세로가 화면을 넘지 않게 */
-  max-width: calc(var(--profile-max-h) * var(--profile-ratio));
   will-change: clip-path;
 }
 
@@ -29,14 +44,8 @@
   filter: grayscale(1);
 }
 
-.text {
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--block-gap);
-}
-
 .meta {
+  padding-top: 0.9em;
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
   line-height: 1.4;
@@ -54,19 +63,17 @@
   text-underline-offset: 0.25em;
 }
 
-.bio {
-  max-width: 34em;
-  font-size: var(--fs-lead);
-  line-height: 1.45;
-  letter-spacing: var(--ls-base);
-}
-
-@media (max-width: 768px) {
-  .photoCol {
-    padding-right: 0;
+@media (max-width: 1024px) {
+  .bio,
+  .card {
+    grid-column: 1 / -1;
   }
 
-  .text {
-    grid-row: 3;
+  .bio {
+    max-width: 32em;
+  }
+
+  .card {
+    width: calc(var(--col-w) * 2);
   }
 }

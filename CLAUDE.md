@@ -66,7 +66,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 ### 3-2. 컬러 & 테마
 - 팔레트는 2색: `--paper: #f0f0f0` (순백 아님), `--ink: #0e0e0e`.
 - 섹션마다 테마가 있다: light(bg paper / fg ink), dark(bg ink / fg paper). 테마는 **페이지 전체(`html[data-theme]`) 하나**로 적용되고, 현재 섹션(화면 가운데를 지나는 섹션)에 따라 바뀐다 (§3-8).
-  - HOME, PROFILE = light / **WORKS, PROJECT LIST, 푸터 = dark** / 상세 페이지 = light
+  - HOME, APPROACH, CONTACT = light / **WORKS, PROJECT LIST, PROFILE, 푸터 = dark** / 상세 페이지 = light
 - 보조색은 `color-mix()`로 파생 (dim 텍스트 40%, 헤어라인 6~12%).
 
 ### 3-3. INVERT COLOR (다크모드)
@@ -100,7 +100,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - santalarch 우하단 `Resolution 04 | 04` 처럼, 고정 소문구로 `{섹션명}  {현재} | {전체}` 표시 (예: `Works  03 | 04`). difference blend. mobile 숨김.
 
 ### 3-8. 섹션 전환 — 페이지 테마 크로스페이드
-- 기본은 페이지 테마 크로스페이드. 2026-11-27 의뢰로 santalarch 전환을 다시 쓴다: APPROACH 내부 띠 전환(§4-1b), PROJECT LIST → PROFILE 사이 `+` 확장 전환(`components/transitions/PlusReveal`), 페이지 끝 무한 루프(§4-6).
+- 기본은 페이지 테마 크로스페이드. 2026-11-27 의뢰로 santalarch 전환을 다시 쓴다: APPROACH 내부 띠 전환(§4-1b), PROFILE → CONTACT 사이 `+` 확장 전환(`components/transitions/PlusReveal`), 페이지 끝 무한 루프(§4-6).
 - 섹션 경계가 화면 세로 가운데를 지나면 `html[data-theme]`가 그 섹션 테마로 바뀌고, 배경·글자색이 `--dur-theme`(0.8s, `--ease-out`) 동안 부드럽게 전환된다 (`usePageTheme` + `useActiveSection`).
 - 섹션 요소에는 `data-theme`를 두지 않는다 (배경을 칠하면 페이지 전환이 가려짐). 예외: 모바일 메뉴 오버레이.
 - `prefers-reduced-motion`이면 즉시 전환.
@@ -125,8 +125,8 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 #approach      APPROACH       light  (2막은 자체 ink 패널)
 #works         WORKS          dark
 #project-list  PROJECT LIST   dark
+#profile       PROFILE        dark
 (+ 확장 전환)
-#profile       PROFILE        light
 #contact       CONTACT        light
 #footer        무한 루프 끝   dark → light (§4-6)
 ```
@@ -152,11 +152,11 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
 - reduced-motion: 도입부는 마지막 장면만 정적으로 표시.
 
-### 4-2. PROFILE (light)
-- 좌측 col2~col4: 사진 (`profileImage`), **흑백(`filter: grayscale(1)`) 고정, hover 컬러 전환 없음** (사이트 주인 결정) — `10-team-photos.jpg` 톤.
-- 우측 col5~col8: `profileName`(작게), `profileRole`(작게, dim), `Instagram ↗`(`instagramUrl`, 밑줄, 새 탭, 비면 숨김), `profileBio`(`--fs-lead`, 단어 단위 opacity scrub).
-- 섹션 좌상단 소문구 라벨 `Profile` (13px).
-- 사진은 clip-path(아래→위) reveal.
+### 4-2. PROFILE (dark) — 가이드 시트 Profile, santalarch Company (의뢰인 요청 2026-11-29)
+- PROJECT LIST 에서 이어지는 어두운 화면. 끝나면 `+` 확장 전환으로 밝아지며 CONTACT 로 넘어간다.
+- ① 위쪽 가운데(col4~5) 작은 소개글 `profileBio`, 가운데 정렬, 단어 단위 opacity scrub.
+- ② 그 아래 화면 가운데 흑백 사진 한 장(`profileImage`, 한 칸 너비, `filter: grayscale(1)` 고정) + 아래 `profileName`(밝게)·`profileRole`(회색)·`Instagram ↗`(`instagramUrl`, 비면 숨김).
+- 섹션 좌상단 소문구 라벨 `Profile`. 사진은 clip-path(아래→위) reveal.
 
 ### 4-3. WORKS (dark) — `05~08` 참고
 - 상단에 **카테고리 필터 탭** 한 줄: `All  BTL  Exhibition …` — **개수 표시 없음** (사이트 주인 결정) (13~15px, 컬럼 정렬, 활성 탭만 opacity 1 + 밑줄).
@@ -172,7 +172,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 4-3b. WORKS 앞뒤 연출 — 가이드 시트 02 (2026-11-27)
 - **바 확장 전환** (`components/transitions/BarReveal`, APPROACH → WORKS): 화면 가운데 얇은 ink 세로 바가 위아래로 길어진 뒤 좌우로 넓어져 화면을 덮고, 가운데 작은 라벨 `Featured / Projects`(전환 중앙 라벨 — 하드코딩 허용)가 나타난다. 뒤쪽 절반은 `works`로 등록해 테마가 미리 어두워진다.
-- **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WE DO`가 일반 스크롤로 지나간 뒤 화면이 붙는다. col5~6 에 고정된 **창**이 있고, 키워드와 사진이 같은 칸 간격(창 너비, 간격 20%)으로 한 띠가 되어 화면 오른쪽 끝에서 왼쪽으로 일정하게 흐른다. 창 안 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹침). 사진은 1.5배로 들어와 창 왼쪽에 닿으며 1배가 되고 멈춰 쌓이며, 다음 사진이 그 위로 밀려 들어온다(캐러셀). 마지막 사진이 닿은 뒤엔 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다. 설명(col1~2)은 창의 절반 이상을 덮은 사진의 것. santalarch Services 실측 재현.
+- **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WORKS`(의뢰인 요청으로 'WE DO'에서 변경, 2026-11-29)가 일반 스크롤로 지나간 뒤 화면이 붙는다. col5~6 에 고정된 **창**이 있고, 키워드와 사진이 같은 칸 간격(창 너비, 간격 20%)으로 한 띠가 되어 화면 오른쪽 끝에서 왼쪽으로 일정하게 흐른다. 창 안 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹침). 사진은 1.5배로 들어와 창 왼쪽에 닿으며 1배가 되고 멈춰 쌓이며, 다음 사진이 그 위로 밀려 들어온다(캐러셀). 마지막 사진이 닿은 뒤엔 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다. 설명(col1~2)은 창의 절반 이상을 덮은 사진의 것. santalarch Services 실측 재현.
   - 키워드·사진 클릭 → `worksFilterRequest`로 WORKS 필터를 켜고 필터 줄로 올라간다. 매핑: Operation→COMMUNITY, Marketing→BTL, Branding→POP UP, Exhibition→EXHIBITION, Arts→PERFORMANCE (`sections/WeDo/content.ts`, 시트 원문).
   - 사진: 해당 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 이미지 (전용 사진을 받으면 교체).
   - 모바일·reduced-motion: 세로 목록.
@@ -190,7 +190,7 @@ urbanplay 상세 구조 + santalarch 스타일:
 
 ### 4-5. PROJECT LIST (dark) — 가이드 시트 03, santalarch Process 아코디언 (2026-11-27)
 - **`works` 컬렉션에서 파생**. 행 = 카테고리(`buildCategories` 순서), 큰 제목(두 줄 높이) + 오른쪽 `+`.
-- 행을 누르면 그 카테고리의 이력이 `연도  제목` 줄로 펼쳐진다(연도별 묶음, 묶음 사이 헤어라인). 줄 클릭 → `/works/:id`. 한 번에 하나만 열리고 첫 카테고리는 열린 채 시작. 열린 행의 `+`는 45° 회전.
+- 행 아래로 그 카테고리의 이력이 `연도  제목` 줄로 펼쳐진다(연도별 묶음, 묶음 사이 헤어라인). 줄 클릭 → `/works/:id`. **모든 카테고리가 펼쳐진 채 시작**하고(의뢰인 요청 2026-11-29) 각각 따로 접고 펼 수 있다. 열린 행의 `+`는 45° 회전. 위 카테고리가 접히는 동안 누른 제목은 제자리에 붙잡는다(`lib/scrollAnchor`).
 - 높이 애니메이션은 `grid-template-rows: 0fr → 1fr` (`--dur-accordion`). 화면 가운데에 가까운 행일수록 밝게(§3-9) 유지.
 - 좌측 col2 소문구(`Project List / 연도 범위 / N projects`) sticky 유지.
 - ⚠️ 시트 03의 TO-BE 이력은 works보다 많다(별도 이력 원본 "순서 재정렬본"). 원본을 받으면 별도 컬렉션으로 분리할지 결정.
