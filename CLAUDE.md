@@ -49,7 +49,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 폰트
   - 워드마크(HOME 타이틀·푸터): **Archivo Variable, wdth 125 / wght 900** (`@fontsource-variable/archivo`의 wdth 포함 버전). santalarch 워드마크처럼 굵고 넓은 그로테스크.
   - 그 외 전부: **Helvetica** (santalarch 와 같은 서체, 시스템 설치본 — 폰트 파일은 배포하지 않음, Windows 는 Arial). 한글 글리프는 **Pretendard Variable** 로 넘어간다. 큰 문구 `--ls-display -0.05em / --lh-display 0.88`, 가장 큰 단어 `--ls-giant -0.1em / --lh-giant 0.87` (santalarch 실측).
-- 배포: **Firebase Hosting** (SPA rewrite)
+- 배포: **Firebase Hosting** (SPA rewrite). 사이트 두 개(`choiieve.web.app`, `choi-portfolio-98f6a.web.app`)에 같은 빌드를 올린다 (`firebase.json` hosting 배열)
 
 패키지는 최신 안정 버전. 새 의존성은 꼭 필요할 때만.
 

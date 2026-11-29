@@ -9,7 +9,8 @@
 
 자주 바뀌는 프로젝트·사진은 전부 콘솔에서 바꿀 수 있습니다. 코드 파일 문구는 자주 바뀌지 않는 소개 문장들입니다.
 
-- 사이트 주소: https://choi-portfolio-98f6a.web.app
+- 사이트 주소: https://choiieve.web.app (예전 주소 https://choi-portfolio-98f6a.web.app 도 같은 사이트)
+- `.web.app` 없는 주소(예: choiieve.com)는 도메인을 구입해 Firebase 콘솔 → Hosting → 커스텀 도메인 추가로 연결해야 합니다.
 - Firebase 콘솔: https://console.firebase.google.com/project/choi-portfolio-98f6a
   - 글·정보 → 왼쪽 메뉴 **Firestore Database**
   - 사진 → 왼쪽 메뉴 **Storage**
