@@ -4,11 +4,11 @@
   padding-block: var(--block-gap) var(--section-pad-bottom);
 }
 
-/* 키워드는 한 칸에 겹쳐 두고 지금 것만 보인다 */
+/* 키워드는 한 칸에 겹쳐 두고 지금 것만 보인다. 위 'WORKS' 제목과 같은 왼쪽 시작선 */
 .keywords {
   grid-column: 1 / -1;
   display: grid;
-  justify-items: center;
+  justify-items: start;
   font-size: var(--fs-wedo);
   letter-spacing: var(--ls-large);
   line-height: 1;

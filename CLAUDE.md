@@ -175,7 +175,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WORKS`(의뢰인 요청으로 'WE DO'에서 변경, 2026-11-29)가 일반 스크롤로 지나간 뒤 화면이 붙는다. col5~6 에 고정된 **창**이 있고, 키워드와 사진이 같은 칸 간격(창 너비, 간격 20%)으로 한 띠가 되어 화면 오른쪽 끝에서 왼쪽으로 일정하게 흐른다. 창 안 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹침). 사진은 1.5배로 들어와 창 왼쪽에 닿으며 1배가 되고 멈춰 쌓이며, 다음 사진이 그 위로 밀려 들어온다(캐러셀). 마지막 사진이 닿은 뒤엔 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다. 설명(col1~2)은 창의 절반 이상을 덮은 사진의 것. santalarch Services 실측 재현.
   - 키워드·사진 클릭 → `worksFilterRequest`로 WORKS 필터를 켜고 필터 줄로 올라간다. 매핑: Operation→COMMUNITY, Marketing→BTL, Branding→POP UP, Exhibition→EXHIBITION, Arts→PERFORMANCE (`sections/WeDo/content.ts`, 시트 원문).
   - 사진: 해당 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 이미지 (전용 사진을 받으면 교체).
-  - **1024px 미만·reduced-motion**(santalarch 동일 기준): 손으로 넘기는 사진 캐러셀(`WeDoSwipe`, 브라우저 scroll-snap). 가운데 키워드 하나와 설명이 보이는 사진에 맞춰 바뀌고, 다음 사진이 오른쪽에 살짝 보인다. 사진 없는 카테고리는 placeholder 칸.
+  - **1024px 미만·reduced-motion**(santalarch 동일 기준): 손으로 넘기는 사진 캐러셀(`WeDoSwipe`, 브라우저 scroll-snap). 키워드 하나(왼쪽, 'WORKS' 제목과 같은 시작선)와 설명이 보이는 사진에 맞춰 바뀌고, 다음 사진이 오른쪽에 살짝 보인다. 사진 없는 카테고리는 placeholder 칸.
   - 사진 띠 높이는 `min(창 너비 × 8/7, 55svh)` — 높이가 낮은 화면에서도 키워드 줄이 화면 안에 남는다.
 
 ### 4-4. WORKS 상세 `/works/:id` (light 기본, invert 적용)
