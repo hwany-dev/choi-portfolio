@@ -17,7 +17,8 @@
         var inverted = false
         try {
           var saved = localStorage.getItem('invert-color')
-          inverted = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === '1'
+          // 기기의 다크 모드와 무관하게 디자인 색으로 시작한다. 방문자가 invert color 를 직접 켰을 때만 반전
+          inverted = saved === '1'
         } catch (e) {}
         if (inverted) document.documentElement.setAttribute('data-inverted', '')
         var meta = document.querySelector('meta[name="theme-color"]')
