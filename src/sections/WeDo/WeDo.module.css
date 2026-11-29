@@ -1,7 +1,4 @@
 /* WE DO — santalarch Services. 어두운 테마(WORKS 연장) */
-.wedo {
-  position: relative;
-}
 
 /* 큰 'WE DO': 일반 스크롤로 지나간다 */
 .intro {
@@ -18,15 +15,22 @@
 
 .root {
   position: relative;
+  /* santalarch: 큰 제목이 위로 지나가는 동안 키워드가 들어온다 — 무대를 제목 쪽으로 끌어올려
+     화면이 붙는 순간 키워드 줄이 제목 바로 아래에 오게 한다 (의뢰인 요청 2026-11-29) */
+  margin-top: calc(var(--block-gap) * 0.5 - var(--wedo-track-top));
 }
 
-/* 화면이 붙어 있는 무대 (santalarch Services): 사진 띠는 화면 아래에 붙고(창 너비 × 8/7 높이),
-   키워드 줄은 그 바로 위, 설명은 사진 윗변 높이에서 시작한다 */
-.stage {
-  /* 창 너비 × 8/7 이 기본. 높이가 낮은 화면(휴대폰 가로 등)에선 화면 높이의 55% 로 제한해 키워드 줄이 위로 밀려나지 않게 */
+/* 무대 치수 (santalarch Services): 사진 띠는 화면 아래에 붙고(창 너비 × 8/7 높이),
+   키워드 줄은 그 바로 위, 설명은 사진 윗변 높이에서 시작한다.
+   창 너비 × 8/7 이 기본이고, 높이가 낮은 화면(휴대폰 가로 등)에선 화면 높이의 55% 로 제한해 키워드 줄이 위로 밀려나지 않게 */
+.wedo {
+  position: relative;
   --wedo-media-h: min(calc(2 * var(--col-w) / (var(--wedo-image-ratio))), 55svh);
   --wedo-media-top: calc(100svh - var(--wedo-media-h));
   --wedo-track-top: calc(var(--wedo-media-top) - var(--block-gap) - var(--fs-wedo));
+}
+
+.stage {
   position: sticky;
   top: 0;
   height: 100svh;
