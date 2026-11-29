@@ -6,7 +6,7 @@ import styles from './WeDoSwipe.module.css'
 
 /**
  * WE DO 좁은 화면판 (santalarch Services 의 1024px 미만 화면: 손으로 넘기는 사진 캐러셀).
- * 가운데 키워드 하나와 그 설명이 지금 보이는 사진에 맞춰 바뀐다. 다음 사진이 오른쪽에 살짝 보여 넘길 수 있음을 알린다.
+ * 왼쪽 키워드 하나와 그 설명이 지금 보이는 사진에 맞춰 바뀐다. 다음 사진이 오른쪽에 살짝 보여 넘길 수 있음을 알린다.
  * 넘김은 브라우저 기본 스크롤 스냅 — 터치·트랙패드·키보드가 그대로 동작한다.
  */
 export default function WeDoSwipe() {
