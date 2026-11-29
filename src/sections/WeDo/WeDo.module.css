@@ -23,7 +23,8 @@
 /* 화면이 붙어 있는 무대 (santalarch Services): 사진 띠는 화면 아래에 붙고(창 너비 × 8/7 높이),
    키워드 줄은 그 바로 위, 설명은 사진 윗변 높이에서 시작한다 */
 .stage {
-  --wedo-media-h: calc(2 * var(--col-w) / (var(--wedo-image-ratio)));
+  /* 창 너비 × 8/7 이 기본. 높이가 낮은 화면(휴대폰 가로 등)에선 화면 높이의 55% 로 제한해 키워드 줄이 위로 밀려나지 않게 */
+  --wedo-media-h: min(calc(2 * var(--col-w) / (var(--wedo-image-ratio))), 55svh);
   --wedo-media-top: calc(100svh - var(--wedo-media-h));
   --wedo-track-top: calc(var(--wedo-media-top) - var(--block-gap) - var(--fs-wedo));
   position: sticky;
@@ -119,6 +120,7 @@
 
 .image {
   width: 100%;
+  height: var(--wedo-media-h); /* 비율 대신 띠 높이를 채운다 (사진은 cover 로 잘림) */
 }
 
 .img {
