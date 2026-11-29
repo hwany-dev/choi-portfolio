@@ -9,6 +9,8 @@ import styles from './ApproachCounters.module.css'
  * 아래쪽 줄일수록 덜 들어와 계단처럼 보이고, 위로 갈수록 감속하며 col5에 닿는다.
  */
 const SLIDE = 0.5
+/** 오른쪽에서 밀려 들어오는 연출은 넓은 화면에서만 (santalarch 도 1024px 초과에서만). 좁은 화면은 줄이 잘리지 않게 제자리 */
+const SLIDE_QUERY = '(min-width: 1025px)'
 
 interface Counter {
   value: number
@@ -44,7 +46,12 @@ export default function ApproachCounters({ title, label, counters }: Props) {
         docTops = rows.map((row) => row.getBoundingClientRect().top + window.scrollY)
         offscreens = rows.map((row) => innerWidth - row.offsetLeft) // 이만큼 밀면 화면 오른쪽 밖
       }
+      const wide = window.matchMedia(SLIDE_QUERY)
       const place = (scroll: number) => {
+        if (!wide.matches) {
+          setters.forEach((set) => set(0))
+          return
+        }
         const vw = innerWidth
         const vh = innerHeight
         rows.forEach((_, i) => {

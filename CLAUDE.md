@@ -93,7 +93,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - HOME 첫 화면에서 내비는 **워드마크 바로 아래 문서 흐름 안**에 있다가, 스크롤로 상단에 닿으면 `position: sticky; top: 0`으로 고정.
 - 클릭 → `lenis.scrollTo('#works', { offset: -navHeight, duration: 1.2 })`. 진행 중 hash `history.replaceState` 갱신, 진입 시 hash 있으면 해당 섹션으로.
 - 현재 섹션 탭은 라벨 opacity 1, 나머지 0.6.
-- **Instagram 링크는 내비에 두지 않는다** — PROFILE 섹션 이름·직함 아래에 둔다 (사이트 주인 결정, §4-2).
+- **Instagram 링크는 내비에 두지 않는다** — CONTACT 에만 둔다 (§4-6).
 - mobile(≤768): `+` 와 `Menu`만 표시 → 풀스크린 오버레이에 탭 크게 나열, 열려 있는 동안 Lenis stop, `Esc` 닫기.
 
 ### 3-7. 우하단 섹션 인디케이터
@@ -149,14 +149,14 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - **도입부 (`ApproachIntro`, CSS sticky, 스크롤 `--approach-intro-scroll`)**: 진행률 하나로 모든 요소를 그리는 `render(p)` 방식 — 글자는 끝까지 멈추지 않고 오르고 띠·선·줄이 그 위에서 겹쳐 진행된다(단계 사이 정지 없음). 끝 15%는 완성 장면에 머문다. `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 위·아래 어두운 띠가 동시에 가운데로 모여 밝은 띠가 한 줄로 줄었다가 닫힌다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
 - **회전 마스크** (`sections/Approach/rotatingMask.ts`, santalarch 실측): 도입부가 화면에 붙기 전까지, 화면 가운데를 지나는 경계선이 맨 위에서 화면 대각선(-180° + atan(높이/폭), 857×1512에서 -150.456° — 원본 값과 일치)으로 시작해 시계 방향으로 일정하게 돌아 0.65 × 뷰포트(557px)에서 수평이 된다(200px 무렵 세로). 히어로 배경의 고정 대각선은 없애고 이 선이 대신한다(복제 화면만 정지 대각선). 히어로 카피를 자르는 마스크는 0.12 × 뷰포트(100px)부터. 경계선 한쪽(처음엔 오른쪽 위, 끝엔 아래)만 보이도록 히어로 카피·Scroll 큐(`[data-hero-mask]`, 태그라인 제외)와 도입부 문구를 같은 반평면 clip-path 로 자르고, 경계선은 얇은 선(`maskLine`, 화면 고정)으로 그린다. 수평이 된 뒤에는 도입부의 가로선이 이어받고, 어두운 띠가 덮으면 선이 사라진다.
 - **소개 (`ApproachStatement`, sticky)**: 촘촘한 모눈 위 왼쪽 큰 단어 `Approach`(마스크 업) + 오른쪽(col5) 작은 문단(단어 opacity) → 모눈이 걷히고 가운데 세로선만 남는다. santalarch 'Our Values / Quiet' 장면.
-- **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
+- **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 오른쪽에서 밀려 들어오는 연출은 1025px 이상에서만(santalarch 동일) — 좁은 화면은 줄이 잘리지 않게 제자리. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
 - reduced-motion: 도입부는 마지막 장면만 정적으로 표시.
 
-### 4-2. PROFILE (dark) — 가이드 시트 Profile, santalarch Company (의뢰인 요청 2026-11-29)
+### 4-2. PROFILE (dark) — 의뢰인 요청 2026-11-29: 원래 레이아웃 그대로, 배경만 어둡게
 - PROJECT LIST 에서 이어지는 어두운 화면. 끝나면 `+` 확장 전환으로 밝아지며 CONTACT 로 넘어간다.
-- ① 위쪽 가운데(col4~5) 작은 소개글 `profileBio`, 가운데 정렬, 단어 단위 opacity scrub.
-- ② 그 아래 화면 가운데 흑백 사진 한 장(`profileImage`, 한 칸 너비, `filter: grayscale(1)` 고정) + 아래 `profileName`(밝게)·`profileRole`(회색)·`Instagram ↗`(`instagramUrl`, 비면 숨김).
-- 섹션 좌상단 소문구 라벨 `Profile`. 사진은 clip-path(아래→위) reveal.
+- 좌측 col2~col4: 사진 (`profileImage`), **흑백(`filter: grayscale(1)`) 고정, hover 컬러 전환 없음** — `10-team-photos.jpg` 톤.
+- 우측 col5~col8: `profileName`(작게), `profileRole`(작게, dim), `profileBio`(`--fs-lead`, 단어 단위 opacity scrub). **Instagram 링크는 두지 않는다**(의뢰인 요청 2026-11-29 — 인스타그램은 CONTACT에만).
+- 섹션 좌상단 소문구 라벨 `Profile` (13px). 사진은 clip-path(아래→위) reveal.
 
 ### 4-3. WORKS (dark) — `05~08` 참고
 - 상단에 **카테고리 필터 탭** 한 줄: `All  BTL  Exhibition …` — **개수 표시 없음** (사이트 주인 결정) (13~15px, 컬럼 정렬, 활성 탭만 opacity 1 + 밑줄).

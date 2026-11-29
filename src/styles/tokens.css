@@ -72,7 +72,7 @@
 
   /* PROFILE */
   --profile-ratio: 4 / 5;
-  --profile-gap: 14svh;   /* 소개글과 사진 사이 (santalarch Company) */
+  --profile-max-h: 72svh;
 
   /* HOME */
   --wordmark-space: 0.3em;           /* 워드마크 공백 = 글자 사이 추가 간격 */
@@ -134,6 +134,7 @@ html[data-inverted] {
   --approach-intro-scroll: 110svh;                   /* 도입부가 화면에 붙어 있는 스크롤 길이 (santalarch ≈ 화면 반~한 장) */
   --approach-hold-scroll: 120svh;                    /* Approach·Play with 장면이 붙어 있는 길이 */
   --approach-indent: 2.6em;                          /* 도입부 둘째 줄 들여쓰기 */
+  --approach-indent-mobile: 0.9em;                   /* ≤768: 'Become'이 화면 안에 들어오는 들여쓰기 */
   --approach-outdent: -0.15em;                       /* 도입부 셋째 줄 */
   --approach-grid-cell: calc(var(--col-w) / 6);      /* 'Quiet' 화면 모눈 크기 */
 }

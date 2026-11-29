@@ -100,4 +100,9 @@
   .lightBlock {
     right: var(--gutter);
   }
+
+  /* 오른쪽 끝에 맞춘 pivot 뒤로 들여쓰면 좁은 화면에서 'Become'이 화면 밖으로 나가므로 들여쓰기를 줄인다 */
+  .follow0 {
+    margin-left: var(--approach-indent-mobile);
+  }
 }

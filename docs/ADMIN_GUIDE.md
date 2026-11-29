@@ -141,11 +141,11 @@ Firestore → `settings` → `site` 문서에서 값만 바꾸면 됩니다.
 | `siteTitle` | 홈 맨 위와 페이지 맨 아래의 큰 이름 (자동으로 대문자 표시) |
 | `heroTagline` | 홈 왼쪽 작은 두 줄 (비우면 숨김). 줄바꿈은 `\n` |
 | `heroCopy` | 홈 오른쪽 큰 문구 3~4줄. 줄바꿈은 `\n` |
-| `profileName` | 프로필 사진 아래 이름 (흰 글씨) |
+| `profileName` | 프로필 이름 |
 | `profileRole` | 이름 아래 직함 (회색 글씨) |
-| `profileBio` | 프로필 화면 위쪽 가운데 소개글. 문단 나누기는 `\n` |
+| `profileBio` | 프로필 오른쪽 소개글. 문단 나누기는 `\n` |
 | `profileImage` | `profile/profile.jpg` 그대로 두기 (사진은 Storage에서 교체) |
-| `instagramUrl` | 프로필 직함 아래 `Instagram ↗` 링크, CONTACT의 `Now Friends.` 링크 (비우면 숨김) |
+| `instagramUrl` | CONTACT의 `Now Friends.` 링크 (비우면 링크 없이 글자만) |
 | `email` | CONTACT의 이메일 주소와 `Let's Talk` 메일 링크 |
 
 - **프로필 사진 교체**: Storage → `profile` 폴더 → 기존 `profile.jpg` 삭제 → 새 사진을 `profile.jpg` 이름으로 업로드.
