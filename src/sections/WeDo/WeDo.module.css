@@ -128,31 +128,3 @@
   height: 100%;
   object-fit: cover;
 }
-
-/* 모바일·reduced-motion: 세로 목록 */
-.list {
-  row-gap: var(--block-gap);
-  padding-block: var(--block-gap) var(--section-pad-bottom);
-}
-
-.listItem {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: 0.75em;
-}
-
-.listWord {
-  justify-self: start;
-  font-size: var(--fs-h2);
-  letter-spacing: var(--ls-large);
-  line-height: 1.05;
-}
-
-.listText {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-}
-
-.listImage {
-  display: block;
-}
