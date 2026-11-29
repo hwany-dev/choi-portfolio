@@ -72,7 +72,7 @@
 
   /* PROFILE */
   --profile-ratio: 4 / 5;
-  --profile-max-h: 72svh;
+  --profile-max-h: 52svh;  /* 프로필 사진 최대 높이 (의뢰인 요청으로 72 → 52, 2026-11-29) */
 
   /* HOME */
   --wordmark-space: 0.3em;           /* 워드마크 공백 = 글자 사이 추가 간격 */
