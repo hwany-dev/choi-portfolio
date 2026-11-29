@@ -22,7 +22,9 @@ export function prefersReducedMotion(): boolean {
 export function initLenis(): Lenis | null {
   if (lenis || prefersReducedMotion()) return lenis
 
-  lenis = new Lenis({ autoRaf: false })
+  // santalarch 와 같은 값: 휠 한 칸에 덜 움직이고(0.65) 1.8초 동안 expo-out 으로 길게 미끄러진다.
+  // 부드러움은 여기 한 곳에서만 만든다 — 스크롤 연출은 전부 scrub: true 로 이 위치에 지연 없이 붙는다
+  lenis = new Lenis({ autoRaf: false, duration: 1.8, wheelMultiplier: 0.65 })
   offScroll = lenis.on('scroll', ScrollTrigger.update)
   tick = (time) => lenis?.raf(time * 1000)
   gsap.ticker.add(tick)

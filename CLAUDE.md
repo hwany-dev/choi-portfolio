@@ -11,7 +11,7 @@
 
 | 용도 | URL | 가져올 것 |
 |---|---|---|
-| **메인 컨셉 (디자인·인터랙션 전부)** | https://santalarch.com/ (Awwwards SOTD) | §3 전체. **Philosophy처럼 스크롤 인터랙션만 보여주는 섹션은 만들지 않는다.** Services(가로 스크롤), Company(Working Worldwide)도 해당 없음. |
+| **메인 컨셉 (디자인·인터랙션 전부)** | https://santalarch.com/ (Awwwards SOTD) | §3 전체. Philosophy 도입부(문구 쌓임 → 바 전환 → 문구 교체)와 'WE SEE HEAR' 구간은 APPROACH(§4-1b)로 재해석한다 (의뢰, 2026-11-27). 3D 큐브·Door(WebGL)는 만들지 않는다. |
 | WORKS 그리드 | https://www.urbanplay.co.kr/PROJECT | 카테고리 탭 필터 |
 | WORKS 그리드 | https://our-labour.com/Index | 이미지 인덱스(캡션 최소) |
 | WORKS 상세 | https://www.urbanplay.co.kr/parkment_yh | 상단 대형 메인 이미지 → 타이틀 → 메타 → 이미지 나열 |
@@ -48,7 +48,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 스타일: **CSS Modules + CSS 변수** (Tailwind 쓰지 않음)
 - 폰트
   - 워드마크(HOME 타이틀·푸터): **Archivo Variable, wdth 125 / wght 900** (`@fontsource-variable/archivo`의 wdth 포함 버전). santalarch 워드마크처럼 굵고 넓은 그로테스크.
-  - 그 외 전부: **Pretendard Variable** (`pretendard` npm, self-host). 국·영문 공용.
+  - 그 외 전부: **Helvetica** (santalarch 와 같은 서체, 시스템 설치본 — 폰트 파일은 배포하지 않음, Windows 는 Arial). 한글 글리프는 **Pretendard Variable** 로 넘어간다. 큰 문구 `--ls-display -0.05em / --lh-display 0.88`, 가장 큰 단어 `--ls-giant -0.1em / --lh-giant 0.87` (santalarch 실측).
 - 배포: **Firebase Hosting** (SPA rewrite)
 
 패키지는 최신 안정 버전. 새 의존성은 꼭 필요할 때만.
@@ -66,7 +66,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 ### 3-2. 컬러 & 테마
 - 팔레트는 2색: `--paper: #f0f0f0` (순백 아님), `--ink: #0e0e0e`.
 - 섹션마다 테마가 있다: light(bg paper / fg ink), dark(bg ink / fg paper). 테마는 **페이지 전체(`html[data-theme]`) 하나**로 적용되고, 현재 섹션(화면 가운데를 지나는 섹션)에 따라 바뀐다 (§3-8).
-  - HOME, PROFILE = light / **WORKS, PROJECT LIST, 푸터 = dark** / 상세 페이지 = light
+  - HOME, APPROACH, CONTACT = light / **WORKS, PROJECT LIST, PROFILE, 푸터 = dark** / 상세 페이지 = light
 - 보조색은 `color-mix()`로 파생 (dim 텍스트 40%, 헤어라인 6~12%).
 
 ### 3-3. INVERT COLOR (다크모드)
@@ -88,7 +88,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ### 3-6. 내비게이션 (`01`, `02` 참고)
 - 구조: 좌측 `+` 심볼(굵은 십자 아이콘, 클릭 = 맨 위로) + 탭 라벨들. 각 라벨은 **컬럼 시작선에 위치**하고, 라벨 아래 헤어라인 가로줄 + 라벨 시작점에 짧은 세로 tick.
-- 탭 배치(8컬럼 기준): `+` col1 / HOME col2 / PROFILE col4 / WORKS col6 / PROJECT LIST col8.
+- 탭 배치(8컬럼 기준): `+` col1(맨 위로 = HOME) / APPROACH col2 / WORKS col4 / PROJECT LIST col6 / PROFILE col7 / CONTACT col8 — santalarch의 Philosophy·Works·Process·Company·Contact 위치를 그대로 대응 (2026-11-27). HOME은 탭이 없다.
 - **스크롤 진행 라인**: 헤어라인 위에 ink색 실선이 왼쪽 끝부터 **현재 스크롤 위치에 해당하는 탭의 tick까지** 늘어난다(scrub). 섹션 경계마다 다음 tick까지 이어서 증가. (`03`, `09`, `14` 캡처에서 라인이 점점 길어지는 것 확인)
 - HOME 첫 화면에서 내비는 **워드마크 바로 아래 문서 흐름 안**에 있다가, 스크롤로 상단에 닿으면 `position: sticky; top: 0`으로 고정.
 - 클릭 → `lenis.scrollTo('#works', { offset: -navHeight, duration: 1.2 })`. 진행 중 hash `history.replaceState` 갱신, 진입 시 hash 있으면 해당 섹션으로.
@@ -100,10 +100,15 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - santalarch 우하단 `Resolution 04 | 04` 처럼, 고정 소문구로 `{섹션명}  {현재} | {전체}` 표시 (예: `Works  03 | 04`). difference blend. mobile 숨김.
 
 ### 3-8. 섹션 전환 — 페이지 테마 크로스페이드
-- **santalarch의 바 확장·`+` 전환은 쓰지 않는다** (사이트 주인 결정, 2026-11-25). 멈추거나(pin) 화면을 덮는 연출 없음.
+- 기본은 페이지 테마 크로스페이드. 2026-11-27 의뢰로 santalarch 전환을 다시 쓴다: APPROACH 내부 띠 전환(§4-1b), PROFILE → CONTACT 사이 `+` 확장 전환(`components/transitions/PlusReveal`), 페이지 끝 무한 루프(§4-6).
 - 섹션 경계가 화면 세로 가운데를 지나면 `html[data-theme]`가 그 섹션 테마로 바뀌고, 배경·글자색이 `--dur-theme`(0.8s, `--ease-out`) 동안 부드럽게 전환된다 (`usePageTheme` + `useActiveSection`).
 - 섹션 요소에는 `data-theme`를 두지 않는다 (배경을 칠하면 페이지 전환이 가려짐). 예외: 모바일 메뉴 오버레이.
 - `prefers-reduced-motion`이면 즉시 전환.
+
+### 3-8b. 스크롤 연출 공통
+- 부드러움은 Lenis 한 곳에서만 만든다: `new Lenis({ duration: 1.8, wheelMultiplier: 0.65 })` (santalarch 번들과 같은 값, 기본 expo-out). 스크롤에 묶인 연출은 전부 `scrub: true` — 지연을 또 얹지 않는다(숫자 scrub 을 쓰면 페이지는 멈췄는데 연출만 뒤늦게 따라와 따로 논다). 스크롤 중 레이아웃 읽기(getBoundingClientRect)는 피하고 refresh 때 잰 값으로 계산한다.
+- clip-path 는 GSAP 로 문자열을 직접 보간하지 않는다 — 브라우저가 `inset(0% 49.85% 0% 49.85%)`를 `inset(0% 49.85%)`로 줄여 돌려줘 값 짝이 어긋나고 한쪽 변만 움직인다. 단색 면은 `transform: scale`, 내용이 든 면은 CSS 변수(`--wipe-*`, `--cut`)만 보간한다.
+- 무한 루프는 아래 방향(끝 → 맨 위)만. santalarch도 맨 위에서 위로는 넘어가지 않는다(2026-11-27 확인).
 
 ### 3-9. 텍스트 reveal
 - 섹션 소문구·설명: **단어 단위 opacity scrub** (0.15 → 1), 읽는 위치에 맞춰 왼→오 순서로 밝아짐 (`09`의 좌측 소문구).
@@ -117,12 +122,14 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 
 ```
 #home          HOME           light
-#profile       PROFILE        light
+#approach      APPROACH       light  (2막은 자체 ink 패널)
 #works         WORKS          dark
 #project-list  PROJECT LIST   dark
-#footer        FOOTER         dark   (짧은 푸터, 내용 높이만큼)
+#profile       PROFILE        dark
+(+ 확장 전환)
+#contact       CONTACT        light
+#footer        무한 루프 끝   dark → light (§4-6)
 ```
-※ FOOTER는 탭에는 없지만 santalarch 푸터 구성을 따라 페이지 끝에 둔다. CONTACT 섹션은 없음(§4-6).
 
 ### 4-1. HOME (`01-hero.jpg`, `02`)
 - 최상단: **워드마크 "Eunji Choi"** (`settings/site.siteTitle`, `text-transform: uppercase`로 `EUNJI CHOI`).
@@ -131,17 +138,25 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
   - 로드 시 글자별 y 100% → 0 stagger reveal 1회.
 - 워드마크 아래: 내비(§3-6).
 - 좌측 col2: 작은 2줄 태그라인 `settings/site.heroTagline` (13px, 예: `Brand Experience` / `Strategist`, 비면 숨김).
-- **메인 카피** `settings/site.heroCopy`: col5부터 시작, 3~4줄, `--fs-lead-xl`, weight 400, `letter-spacing: -0.02em`, `line-height: 1.1`, `pre-line`. 현재 seed는 placeholder 4줄.
+- **메인 카피** `settings/site.heroCopy`: col5부터, 두 칸 폭에서 자연 줄바꿈(santalarch 3줄), `--fs-hero-copy`(2.29vw), weight 400, `letter-spacing: -0.03em`, `line-height: 1.08`, `pre-line`.
 - 하단 col5: 세로 헤어라인(위로 자라는 애니메이션 반복) + `Scroll to discover` 13px.
 - 배경: 세로 그리드 라인 + 대각선 라인.
-- 스크롤 시 워드마크는 일반 스크롤로 사라지고, 카피는 살짝 위로 drift + opacity 감소.
+- 스크롤 시 워드마크·카피 모두 일반 스크롤로 지나간다. 카피와 Scroll 큐는 APPROACH 회전 마스크(§4-1b)에 사선으로 잘린다(태그라인은 제외).
 - 높이 `100svh`.
 
-### 4-2. PROFILE (light)
-- 좌측 col2~col4: 사진 (`profileImage`), **흑백(`filter: grayscale(1)`) 고정, hover 컬러 전환 없음** (사이트 주인 결정) — `10-team-photos.jpg` 톤.
-- 우측 col5~col8: `profileName`(작게), `profileRole`(작게, dim), `Instagram ↗`(`instagramUrl`, 밑줄, 새 탭, 비면 숨김), `profileBio`(`--fs-lead`, 단어 단위 opacity scrub).
-- 섹션 좌상단 소문구 라벨 `Profile` (13px).
-- 사진은 clip-path(아래→위) reveal.
+### 4-1b. APPROACH (light) — 가이드 시트 01, santalarch Philosophy 도입부·Approach 구간
+- 문구는 `src/sections/Approach/content.ts`에 시트 원문 그대로 둔다 (의뢰인 확정 후 `settings/site`로 이전 예정).
+- **도입부 (`ApproachIntro`, CSS sticky, 스크롤 `--approach-intro-scroll`)**: 진행률 하나로 모든 요소를 그리는 `render(p)` 방식 — 글자는 끝까지 멈추지 않고 오르고 띠·선·줄이 그 위에서 겹쳐 진행된다(단계 사이 정지 없음). 끝 15%는 완성 장면에 머문다. `Creative Bridges / Open / Possibilities`가 일반 스크롤로 올라오다 화면에 붙고, 화면 가운데 가로선을 넘는 줄부터 잘려 사라진다 → 위·아래 어두운 띠가 커지며 마지막 줄(pivot)만 밝은 띠에 남는다 → 위·아래 어두운 띠가 동시에 가운데로 모여 밝은 띠가 한 줄로 줄었다가 닫힌다 → pivot이 한 줄 올라가고 `Become`(들여쓰기) / `Experience`가 흐리게(0.35) 나타났다가 밝아진다. santalarch 스크롤 620~1000px 구간을 프레임 단위로 비교해 맞춤.
+- **회전 마스크** (`sections/Approach/rotatingMask.ts`, santalarch 실측): 도입부가 화면에 붙기 전까지, 화면 가운데를 지나는 경계선이 맨 위에서 화면 대각선(-180° + atan(높이/폭), 857×1512에서 -150.456° — 원본 값과 일치)으로 시작해 시계 방향으로 일정하게 돌아 0.65 × 뷰포트(557px)에서 수평이 된다(200px 무렵 세로). 히어로 배경의 고정 대각선은 없애고 이 선이 대신한다(복제 화면만 정지 대각선). 히어로 카피를 자르는 마스크는 0.12 × 뷰포트(100px)부터. 경계선 한쪽(처음엔 오른쪽 위, 끝엔 아래)만 보이도록 히어로 카피·Scroll 큐(`[data-hero-mask]`, 태그라인 제외)와 도입부 문구를 같은 반평면 clip-path 로 자르고, 경계선은 얇은 선(`maskLine`, 화면 고정)으로 그린다. 수평이 된 뒤에는 도입부의 가로선이 이어받고, 어두운 띠가 덮으면 선이 사라진다.
+- **소개 (`ApproachStatement`, sticky)**: 촘촘한 모눈 위 왼쪽 큰 단어 `Approach`(마스크 업) + 오른쪽(col5) 작은 문단(단어 opacity) → 모눈이 걷히고 가운데 세로선만 남는다. santalarch 'Our Values / Quiet' 장면.
+- **Play with (`ApproachCounters`)**: 왼쪽 큰 `Play / with`는 화면 가운데에 sticky, col4에 작은 라벨 `Connection`, 오른쪽 카운터 줄(`124 BRANDS` …)은 계단식 들여쓰기로 스크롤보다 조금 빠르게 지나가며 0 → 값 카운트업. santalarch 'WE / SEE HEAR TOUCH FEEL' 장면. 원본처럼 화면 밖으로 넘기면 라벨이 잘려 읽히지 않으므로 오른쪽 절반에 맞춘 크기(`--fs-counter`).
+- reduced-motion: 도입부는 마지막 장면만 정적으로 표시.
+
+### 4-2. PROFILE (dark) — 가이드 시트 Profile, santalarch Company (의뢰인 요청 2026-11-29)
+- PROJECT LIST 에서 이어지는 어두운 화면. 끝나면 `+` 확장 전환으로 밝아지며 CONTACT 로 넘어간다.
+- ① 위쪽 가운데(col4~5) 작은 소개글 `profileBio`, 가운데 정렬, 단어 단위 opacity scrub.
+- ② 그 아래 화면 가운데 흑백 사진 한 장(`profileImage`, 한 칸 너비, `filter: grayscale(1)` 고정) + 아래 `profileName`(밝게)·`profileRole`(회색)·`Instagram ↗`(`instagramUrl`, 비면 숨김).
+- 섹션 좌상단 소문구 라벨 `Profile`. 사진은 clip-path(아래→위) reveal.
 
 ### 4-3. WORKS (dark) — `05~08` 참고
 - 상단에 **카테고리 필터 탭** 한 줄: `All  BTL  Exhibition …` — **개수 표시 없음** (사이트 주인 결정) (13~15px, 컬럼 정렬, 활성 탭만 opacity 1 + 밑줄).
@@ -155,6 +170,13 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
 - 정렬: `year` 내림차순 → `order` 오름차순.
 - 썸네일 lazy (§6-3). 카드 클릭 → `/works/:id`.
 
+### 4-3b. WORKS 앞뒤 연출 — 가이드 시트 02 (2026-11-27)
+- **바 확장 전환** (`components/transitions/BarReveal`, APPROACH → WORKS): 화면 가운데 얇은 ink 세로 바가 위아래로 길어진 뒤 좌우로 넓어져 화면을 덮고, 가운데 작은 라벨 `Featured / Projects`(전환 중앙 라벨 — 하드코딩 허용)가 나타난다. 뒤쪽 절반은 `works`로 등록해 테마가 미리 어두워진다.
+- **WE DO** (`sections/WeDo`, WORKS 그리드 바로 아래, `works`로 등록): 큰 `WORKS`(의뢰인 요청으로 'WE DO'에서 변경, 2026-11-29)가 일반 스크롤로 지나간 뒤 화면이 붙는다. col5~6 에 고정된 **창**이 있고, 키워드와 사진이 같은 칸 간격(창 너비, 간격 20%)으로 한 띠가 되어 화면 오른쪽 끝에서 왼쪽으로 일정하게 흐른다. 창 안 키워드만 밝다(밝은 줄을 창 모양으로 잘라 흐린 줄 위에 겹침). 사진은 1.5배로 들어와 창 왼쪽에 닿으며 1배가 되고 멈춰 쌓이며, 다음 사진이 그 위로 밀려 들어온다(캐러셀). 마지막 사진이 닿은 뒤엔 쌓인 사진이 함께 왼쪽으로 빠져 창이 빈다. 설명(col1~2)은 창의 절반 이상을 덮은 사진의 것. santalarch Services 실측 재현.
+  - 키워드·사진 클릭 → `worksFilterRequest`로 WORKS 필터를 켜고 필터 줄로 올라간다. 매핑: Operation→COMMUNITY, Marketing→BTL, Branding→POP UP, Exhibition→EXHIBITION, Arts→PERFORMANCE (`sections/WeDo/content.ts`, 시트 원문).
+  - 사진: 해당 카테고리에서 사진이 있는 가장 최신 프로젝트의 대표 이미지 (전용 사진을 받으면 교체).
+  - 모바일·reduced-motion: 세로 목록.
+
 ### 4-4. WORKS 상세 `/works/:id` (light 기본, invert 적용)
 urbanplay 상세 구조 + santalarch 스타일:
 1. **메인 이미지** — 내비 아래 풀폭, 최대 90svh, `object-fit: cover`, 진입 시 scale 1.08 → 1.
@@ -166,24 +188,17 @@ urbanplay 상세 구조 + santalarch 스타일:
 - 뒤로/`Back to Works` → 홈 WORKS 위치·필터·Load more 개수 복원 (sessionStorage).
 - 없는 id → "Project not found" + 홈 링크. 이미지 로딩 중 비율 유지 skeleton.
 
-### 4-5. PROJECT LIST (dark) — `09-process-list-style.jpg` 스타일
-- **`works` 컬렉션에서 파생** (시트 PROJECT LIST 65개 = WORKS 65개 동일 확인). 별도 컬렉션 없음.
-- 좌측 col2: 섹션 소문구(예: `Project List` / `2021 — 2026` / `65 projects`), 단어 단위 opacity scrub, 스크롤 동안 sticky.
-- 우측 col5~col8: 리스트. 연도 그룹(최신순), 그룹 시작에 연도(13px dim), 행 사이 헤어라인.
-  - 행: `Title`(`--fs-h3`, 2줄까지) + 우측 끝 `+`. 그 아래 작은 dim 텍스트 `Category · Client`.
-  - 화면 중앙에 가까운 행만 밝게(§3-9).
-  - hover: `+`가 45° 회전, 커서 옆에 해당 프로젝트 썸네일 작은 미리보기(desktop, 선택 구현).
-  - 클릭 → `/works/:id`.
-- mobile: 좌측 소문구는 리스트 위로, 행은 Title + `+`만.
+### 4-5. PROJECT LIST (dark) — 가이드 시트 03, santalarch Process 아코디언 (2026-11-27)
+- **`works` 컬렉션에서 파생**. 행 = 카테고리(`buildCategories` 순서), 큰 제목(두 줄 높이) + 오른쪽 `+`.
+- 행 아래로 그 카테고리의 이력이 `연도  제목` 줄로 펼쳐진다(연도별 묶음, 묶음 사이 헤어라인). 줄 클릭 → `/works/:id`. **모든 카테고리가 펼쳐진 채 시작**하고(의뢰인 요청 2026-11-29) 각각 따로 접고 펼 수 있다. 열린 행의 `+`는 45° 회전. 위 카테고리가 접히는 동안 누른 제목은 제자리에 붙잡는다(`lib/scrollAnchor`).
+- 높이 애니메이션은 `grid-template-rows: 0fr → 1fr` (`--dur-accordion`). 화면 가운데에 가까운 행일수록 밝게(§3-9) 유지.
+- 좌측 col2 소문구(`Project List / 연도 범위 / N projects`) sticky 유지.
+- ⚠️ 시트 03의 TO-BE 이력은 works보다 많다(별도 이력 원본 "순서 재정렬본"). 원본을 받으면 별도 컬렉션으로 분리할지 결정.
 
-### 4-6. FOOTER (light) — `14`, `15`
-- **CONTACT 섹션(Let's Talk·이메일·연락처)은 만들지 않는다** (사이트 주인 결정, 2026-11-25). 페이지 끝은 푸터만.
-- PROJECT LIST 바로 아래 이어지는 **내용 높이만큼의 짧은 푸터** (화면 한 장을 쓰지 않음, 사이트 주인 결정).
-- 우측 col8: `Back to top ↑` (Lenis로 맨 위).
-- 맨 아래: **거대 워드마크 `EUNJI CHOI`** (HOME과 동일 스타일, 하단이 화면 밖으로 잘림). 페이지 끝에 도달하며 아래에서 올라오는 마스크 reveal(scrub).
-- 워드마크 위 작은 줄: `© {올해} Eunji Choi`.
-
----
+### 4-6. CONTACT (light) + 무한 루프 — 가이드 시트 04, santalarch Contact·푸터
+- **CONTACT** (`sections/Contact`, 2026-11-27 의뢰로 추가): 왼쪽 밑줄 `Let's Talk`(mailto) + col5 Email(`settings/site.email`) / col6 Address / col8 Instagram(`Strangers. Now Friends.` — 링크는 `Now Friends.`에만, `instagramUrl`). 하단 두 줄(의뢰인 요청 2026-11-29): col6 `Copyright © {올해} Eunji Choi / - All Rights Reserved.`(회색), col8 `Dev. by`(회색) / `Hwany Byun, Hongcheol Jo`. 시트에만 있는 문구는 `sections/Contact/content.ts`.
+- **무한 루프** (`sections/LoopEnd`, id `footer`): 어두운 화면에 거대 워드마크가 아래에서 올라옴 → 가운데부터 밝은 띠가 벌어지며 히어로 복제 화면(`<Home mirror />`, 섹션 등록·모션·접근성 트리 없음)이 제자리로 올라옴 → 끝에 닿는 순간 `lenis.scrollTo(0, { immediate: true })`로 맨 위로 점프. 복제 화면이 보이는 동안 고정 내비는 `navSuppressed`로 숨긴다(복제 화면의 내비와 겹치지 않게). 루트 앞 절반은 `footer`(어두움), 뒤 절반은 `home`(밝음)으로 등록해 점프 전에 페이지 테마가 밝아진다.
+- reduced-motion: 루프 없이 어두운 워드마크 블록만.
 
 ## 5. 반응형 & 타이포
 
@@ -196,7 +211,7 @@ urbanplay 상세 구조 + santalarch 스타일:
   --fs-body:    clamp(12px, 0.68rem + 0.35vw, 17px);
   --fs-nav:     clamp(12px, 0.70rem + 0.30vw, 16px);  /* 내비 weight 600, letter-spacing -0.02em */
   --fs-lead:    clamp(15px, 0.80rem + 0.80vw, 24px);
-  --fs-lead-xl: clamp(20px, 0.90rem + 1.70vw, 46px);  /* HOME 메인 카피 */
+  --fs-hero-copy: clamp(20px, 2.29vw, 44px);       /* HOME 메인 카피 (santalarch .h4) */
   --fs-h3:      clamp(20px, 0.90rem + 1.40vw, 36px);  /* 리스트 타이틀, Load more */
   --fs-h2:      clamp(28px, 1.00rem + 3.00vw, 64px);  /* Let's Talk, 상세 타이틀 */
   --gutter:     clamp(16px, 1.2vw, 24px);
@@ -325,9 +340,9 @@ src/
   components/
     FixedLayer/        # body portal: Nav(sticky 이후), InvertToggle, Cursor, SectionIndicator
     Nav/, MobileMenu/, Wordmark/, GridLines/, SectionLabel/, WordReveal/, LineReveal/, Img/
-    transitions/       # BarExpandTransition, PlusExpandTransition
+    transitions/       # PlusReveal
   sections/
-    Home/, Profile/, Works/, ProjectList/, Footer/
+    Home/, Approach/, Works/, ProjectList/, Profile/, Contact/, LoopEnd/
   pages/
     HomePage.tsx, WorkDetailPage.tsx, NotFound.tsx
   styles/

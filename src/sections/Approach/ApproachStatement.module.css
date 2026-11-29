@@ -1,0 +1,82 @@
+.root {
+  height: calc(100svh + var(--approach-hold-scroll));
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  align-items: center;
+  isolation: isolate;
+}
+
+/* 촘촘한 모눈 (santalarch 'Quiet' 배경) */
+.gridBg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--line-strong) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--line-strong) var(--hairline), transparent var(--hairline));
+  background-size: var(--approach-grid-cell) var(--approach-grid-cell);
+  background-position: var(--gutter) 0;
+}
+
+/* 모눈이 걷힌 뒤 남는 가운데 세로선 (col5 시작선) */
+.centerLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) + (var(--col-content) - 1) * var(--col-w));
+  width: var(--hairline);
+  background: var(--line-strong);
+  z-index: -1;
+}
+
+.title {
+  grid-column: 1 / var(--col-content);
+  grid-row: 1;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  font-size: var(--fs-statement);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-giant);
+  line-height: var(--lh-giant);
+}
+
+.titleInner {
+  display: block;
+}
+
+.body {
+  grid-column: var(--col-content) / span 3;
+  grid-row: 1;
+  padding-left: var(--gutter);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .stage {
+    align-content: center;
+    row-gap: var(--block-gap);
+  }
+
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .body {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .centerLine {
+    display: none;
+  }
+}

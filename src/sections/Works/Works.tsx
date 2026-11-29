@@ -8,6 +8,7 @@ import { gsap, scrollToTarget } from '../../lib/lenis'
 import { useLocation } from 'react-router'
 import { getNavHeight } from '../../lib/navigation'
 import { saveWorksReturn, worksView } from '../../lib/worksReturn'
+import { worksFilterRequest } from '../../lib/worksFilter'
 import GridLines from '../../components/GridLines/GridLines'
 import WorkCard from './WorkCard'
 import styles from './Works.module.css'
@@ -66,6 +67,14 @@ export default function Works({ initial }: Props) {
   const visible = filtered.slice(0, count)
   const columns = toColumns(visible, columnCount)
 
+  // 필터 줄이 화면 위로 지나가 있으면 필터 위치로 돌아온다
+  const returnToFilters = useCallback(() => {
+    const el = filtersRef.current
+    if (el && el.getBoundingClientRect().top < 0) {
+      scrollToTarget(el, { offset: -getNavHeight() - FILTER_SCROLL_GAP, immediate: reduced })
+    }
+  }, [reduced])
+
   const selectFilter = useCallback(
     (key: string) => {
       if (key === filter) return
@@ -76,14 +85,26 @@ export default function Works({ initial }: Props) {
         setShownFilter(key)
         setCount(PAGE_SIZE)
         setFading(false)
-        // 필터 줄이 화면 위로 지나가 있으면 필터 위치로 돌아온다
-        const el = filtersRef.current
-        if (el && el.getBoundingClientRect().top < 0) {
-          scrollToTarget(el, { offset: -getNavHeight() - FILTER_SCROLL_GAP, immediate: reduced })
-        }
+        returnToFilters()
       }, FADE_MS)
     },
-    [filter, reduced],
+    [filter, returnToFilters],
+  )
+
+  // 다른 섹션(WE DO)에서 온 필터 요청 — 스토어 구독 콜백에서 처리 (최신 핸들러는 ref로)
+  const handleRequest = useRef<(key: string) => void>(() => {})
+  useEffect(() => {
+    handleRequest.current = (key) => (key === filter ? returnToFilters() : selectFilter(key))
+  }, [filter, selectFilter, returnToFilters])
+  useEffect(
+    () =>
+      worksFilterRequest.subscribe(() => {
+        const key = worksFilterRequest.get()
+        if (!key) return
+        worksFilterRequest.set(null)
+        handleRequest.current(key)
+      }),
+    [],
   )
 
   // 열 패럴랙스: 가운데(두 번째) 열만 다른 속도. 모바일·reduced-motion 비활성

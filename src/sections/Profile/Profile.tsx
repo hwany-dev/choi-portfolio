@@ -10,7 +10,10 @@ import SectionLabel from '../../components/SectionLabel/SectionLabel'
 import WordReveal from '../../components/WordReveal/WordReveal'
 import styles from './Profile.module.css'
 
-/** PROFILE (§4-2, 10 캡처 톤): 흑백 사진 + 이름·직함 + 소개 단어 reveal */
+/**
+ * PROFILE (가이드 시트 Profile, santalarch Company): PROJECT LIST 에서 이어지는 어두운 화면.
+ * ① 위쪽 가운데 작은 소개글(단어 reveal) ② 그 아래 가운데 흑백 사진 한 장 + 이름(밝게)·직함(회색).
+ */
 export default function Profile() {
   const { data: settings } = useSiteSettings()
   const reduced = usePrefersReducedMotion()
@@ -70,17 +73,16 @@ export default function Profile() {
       <GridLines />
       <SectionLabel className={styles.label}>Profile</SectionLabel>
 
-      <div className={`col-media ${styles.photoCol}`}>
+      {settings?.profileBio && <WordReveal text={settings.profileBio} className={styles.bio} />}
+
+      <figure className={styles.card}>
         {settings && (
           <div data-photo className={styles.photoWrap}>
             <Img src={photo} alt={name ?? 'Profile'} ratio="var(--profile-ratio)" imgClassName={styles.photo} />
           </div>
         )}
-      </div>
-
-      <div className={`col-content ${styles.text}`}>
         {(name || settings?.profileRole || settings?.instagramUrl) && (
-          <div className={styles.meta}>
+          <figcaption className={styles.meta}>
             {name && <p data-meta>{name}</p>}
             {settings?.profileRole && (
               <p data-meta className={styles.role}>
@@ -98,10 +100,9 @@ export default function Profile() {
                 Instagram ↗
               </a>
             )}
-          </div>
+          </figcaption>
         )}
-        {settings?.profileBio && <WordReveal text={settings.profileBio} className={styles.bio} />}
-      </div>
+      </figure>
     </section>
   )
 }

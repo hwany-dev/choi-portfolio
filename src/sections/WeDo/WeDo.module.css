@@ -1,0 +1,156 @@
+/* WE DO — santalarch Services. 어두운 테마(WORKS 연장) */
+.wedo {
+  position: relative;
+}
+
+/* 큰 'WE DO': 일반 스크롤로 지나간다 */
+.intro {
+  padding-top: var(--section-pad-bottom);
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-size: var(--fs-giant);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-giant);
+  line-height: var(--lh-giant);
+}
+
+.root {
+  position: relative;
+}
+
+/* 화면이 붙어 있는 무대 (santalarch Services): 사진 띠는 화면 아래에 붙고(창 너비 × 8/7 높이),
+   키워드 줄은 그 바로 위, 설명은 사진 윗변 높이에서 시작한다 */
+.stage {
+  --wedo-media-h: calc(2 * var(--col-w) / (var(--wedo-image-ratio)));
+  --wedo-media-top: calc(100svh - var(--wedo-media-h));
+  --wedo-track-top: calc(var(--wedo-media-top) - var(--block-gap) - var(--fs-wedo));
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  grid-template-rows: 1fr;
+}
+
+/* 창 열(col5~6). 흐린 줄은 창 밖까지 보이고(.lane), 밝은 줄과 사진은 창 안에서만 보인다(.window) */
+.lane,
+.window {
+  grid-row: 1;
+  grid-column: var(--col-content) / span 2;
+  position: relative;
+  container-type: inline-size;
+}
+
+.window {
+  overflow: clip;
+  pointer-events: none; /* 클릭은 아래 흐린 줄의 버튼과 사진 버튼이 받는다 */
+}
+
+/* 키워드 띠: 칸 너비 = 창 너비, 칸 간격 = 창의 20% (사진 띠와 같은 간격). x 는 JS 가 옮긴다 */
+.track {
+  position: absolute;
+  top: var(--wedo-track-top);
+  left: 0;
+  display: flex;
+  gap: calc(100cqi * 0.2);
+  font-size: var(--fs-wedo);
+  letter-spacing: var(--ls-large);
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.slot {
+  flex: none;
+  width: 100cqi;
+}
+
+.dim {
+  color: color-mix(in srgb, var(--fg) 18%, transparent); /* santalarch: 창 밖 키워드는 거의 배경에 묻힌다 */
+}
+
+.word {
+  display: block;
+}
+
+.texts {
+  grid-row: 1;
+  grid-column: 1 / var(--col-label-end, 3);
+  position: relative;
+}
+
+.text {
+  position: absolute;
+  top: var(--wedo-media-top);
+  left: 0;
+  right: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  opacity: 0;
+  transition: opacity var(--dur-theme) var(--ease-out);
+}
+
+.text[data-on] {
+  opacity: 1;
+}
+
+/* 사진 띠: 모두 창 왼쪽(0)에 겹쳐 두고 JS 가 x·scale 을 준다. 뒤 사진이 위에 쌓인다.
+   커진 채 들어오는 사진은 띠 높이로 잘려 윗변이 맞는다(왼쪽으로만 앞 사진을 덮는다) */
+.images {
+  position: absolute;
+  top: var(--wedo-media-top);
+  left: 0;
+  right: 0;
+  height: var(--wedo-media-h);
+  overflow: clip;
+}
+
+.imageButton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  pointer-events: auto;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.image {
+  width: 100%;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 모바일·reduced-motion: 세로 목록 */
+.list {
+  row-gap: var(--block-gap);
+  padding-block: var(--block-gap) var(--section-pad-bottom);
+}
+
+.listItem {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.75em;
+}
+
+.listWord {
+  justify-self: start;
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-large);
+  line-height: 1.05;
+}
+
+.listText {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.listImage {
+  display: block;
+}
