@@ -138,7 +138,7 @@ santalarch 화면 녹화(1920×1040)에서 뽑은 프레임. **구현 전에 반
   - 로드 시 글자별 y 100% → 0 stagger reveal 1회.
 - 워드마크 아래: 내비(§3-6).
 - 좌측 col2: 작은 2줄 태그라인 `settings/site.heroTagline` (13px, 예: `Brand Experience` / `Strategist`, 비면 숨김).
-- **메인 카피** `settings/site.heroCopy`: col5부터 시작, 3~4줄, `--fs-lead-xl`, weight 400, `letter-spacing: -0.02em`, `line-height: 1.1`, `pre-line`. 현재 seed는 placeholder 4줄.
+- **메인 카피** `settings/site.heroCopy`: col5부터, 두 칸 폭에서 자연 줄바꿈(santalarch 3줄), `--fs-hero-copy`(2.29vw), weight 400, `letter-spacing: -0.03em`, `line-height: 1.08`, `pre-line`.
 - 하단 col5: 세로 헤어라인(위로 자라는 애니메이션 반복) + `Scroll to discover` 13px.
 - 배경: 세로 그리드 라인 + 대각선 라인.
 - 스크롤 시 워드마크·카피 모두 일반 스크롤로 지나간다. 카피와 Scroll 큐는 APPROACH 회전 마스크(§4-1b)에 사선으로 잘린다(태그라인은 제외).
@@ -211,7 +211,7 @@ urbanplay 상세 구조 + santalarch 스타일:
   --fs-body:    clamp(12px, 0.68rem + 0.35vw, 17px);
   --fs-nav:     clamp(12px, 0.70rem + 0.30vw, 16px);  /* 내비 weight 600, letter-spacing -0.02em */
   --fs-lead:    clamp(15px, 0.80rem + 0.80vw, 24px);
-  --fs-lead-xl: clamp(20px, 0.90rem + 1.70vw, 46px);  /* HOME 메인 카피 */
+  --fs-hero-copy: clamp(20px, 2.29vw, 44px);       /* HOME 메인 카피 (santalarch .h4) */
   --fs-h3:      clamp(20px, 0.90rem + 1.40vw, 36px);  /* 리스트 타이틀, Load more */
   --fs-h2:      clamp(28px, 1.00rem + 3.00vw, 64px);  /* Let's Talk, 상세 타이틀 */
   --gutter:     clamp(16px, 1.2vw, 24px);

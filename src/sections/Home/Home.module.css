@@ -21,16 +21,19 @@
 .tagline {
   grid-row: 1;
   font-size: var(--fs-caption);
-  line-height: 1.25;
+  font-weight: var(--fw-medium); /* santalarch 'Bold presence.' 라벨 */
+  line-height: 1.16;
   white-space: pre-line;
 }
 
+/* santalarch 히어로 설명(.h4): 2.29vw, 줄높이 1.08, 두 칸 폭에서 자연스럽게 줄바꿈 */
 .copy {
   grid-row: 1;
-  font-size: var(--fs-lead-xl);
+  max-width: calc(2 * var(--col-w));
+  font-size: var(--fs-hero-copy);
   font-weight: var(--fw-regular);
-  letter-spacing: var(--ls-base);
-  line-height: var(--lh-large);
+  letter-spacing: var(--ls-large);
+  line-height: 1.08;
   white-space: pre-line;
 }
 
@@ -75,6 +78,7 @@
 
   .copy {
     grid-row: 2;
+    max-width: none;
     margin-top: 1.5em;
   }
 

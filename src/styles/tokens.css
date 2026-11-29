@@ -24,7 +24,7 @@
   --fs-body:    clamp(12px, 0.68rem + 0.35vw, 17px);
   --fs-nav:     clamp(12px, 0.70rem + 0.30vw, 16px);
   --fs-lead:    clamp(15px, 0.80rem + 0.80vw, 24px);
-  --fs-lead-xl: clamp(20px, 0.90rem + 1.70vw, 46px);
+  --fs-hero-copy: clamp(20px, 2.29vw, 44px);  /* HOME 오른쪽 문구 (santalarch 33px @1440) */
   --fs-h3:      clamp(20px, 0.90rem + 1.40vw, 36px);
   --fs-h2:      clamp(28px, 1.00rem + 3.00vw, 64px);
 
