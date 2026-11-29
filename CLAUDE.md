@@ -196,7 +196,7 @@ urbanplay 상세 구조 + santalarch 스타일:
 - ⚠️ 시트 03의 TO-BE 이력은 works보다 많다(별도 이력 원본 "순서 재정렬본"). 원본을 받으면 별도 컬렉션으로 분리할지 결정.
 
 ### 4-6. CONTACT (light) + 무한 루프 — 가이드 시트 04, santalarch Contact·푸터
-- **CONTACT** (`sections/Contact`, 2026-11-27 의뢰로 추가): 왼쪽 밑줄 `Let's Talk`(mailto) + col5 Email(`settings/site.email`) / col6 Address / col8 Instagram(`Strangers. Now Friends.` — 링크는 `Now Friends.`에만, `instagramUrl`). 하단 줄 `© {올해} {siteTitle}` + `Back to the Intro`(APPROACH로 이동). 시트에만 있는 문구는 `sections/Contact/content.ts`.
+- **CONTACT** (`sections/Contact`, 2026-11-27 의뢰로 추가): 왼쪽 밑줄 `Let's Talk`(mailto) + col5 Email(`settings/site.email`) / col6 Address / col8 Instagram(`Strangers. Now Friends.` — 링크는 `Now Friends.`에만, `instagramUrl`). 하단 두 줄(의뢰인 요청 2026-11-29): col6 `Copyright © {올해} Eunji Choi / - All Rights Reserved.`(회색), col8 `Dev. by`(회색) / `Hwany Byun, Hongcheol Jo`. 시트에만 있는 문구는 `sections/Contact/content.ts`.
 - **무한 루프** (`sections/LoopEnd`, id `footer`): 어두운 화면에 거대 워드마크가 아래에서 올라옴 → 가운데부터 밝은 띠가 벌어지며 히어로 복제 화면(`<Home mirror />`, 섹션 등록·모션·접근성 트리 없음)이 제자리로 올라옴 → 끝에 닿는 순간 `lenis.scrollTo(0, { immediate: true })`로 맨 위로 점프. 복제 화면이 보이는 동안 고정 내비는 `navSuppressed`로 숨긴다(복제 화면의 내비와 겹치지 않게). 루트 앞 절반은 `footer`(어두움), 뒤 절반은 `home`(밝음)으로 등록해 점프 전에 페이지 테마가 밝아진다.
 - reduced-motion: 루프 없이 어두운 워드마크 블록만.
 

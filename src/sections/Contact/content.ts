@@ -9,5 +9,9 @@ export const CONTACT = {
   /** 링크는 linkText 부분에만 건다 */
   instagramLead: 'Strangers.',
   instagramLinkText: 'Now Friends.',
-  backToIntro: 'Back to the Intro',
+  /** 하단 줄 (의뢰인 요청 2026-11-29). 연도는 올해로 자동 표시 */
+  copyrightOwner: 'Eunji Choi',
+  rights: '- All Rights Reserved.',
+  devLabel: 'Dev. by',
+  devNames: 'Hwany Byun, Hongcheol Jo',
 } as const

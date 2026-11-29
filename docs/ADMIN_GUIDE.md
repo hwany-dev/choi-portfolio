@@ -225,7 +225,8 @@ Firestore → `settings` → `site` 문서에서 값만 바꾸면 됩니다.
 | `title` | 왼쪽 큰 밑줄 문구 (`Let's Talk`) |
 | `address` | 주소 (`Seoul, South Korea`) |
 | `instagramLead` / `instagramLinkText` | `Strangers.` / `Now Friends.` — 링크는 뒤쪽에만 걸립니다 |
-| `backToIntro` | 맨 아래 처음으로 돌아가는 버튼 문구 |
+| `copyrightOwner` / `rights` | 맨 아래 저작권 두 줄 (`Copyright © 올해 Eunji Choi` / `- All Rights Reserved.`, 연도는 자동) |
+| `devLabel` / `devNames` | 맨 아래 오른쪽 제작 표기 (`Dev. by` / `Hwany Byun, Hongcheol Jo`) |
 
 이메일 주소와 인스타그램 주소 자체는 콘솔 `settings/site`의 `email`, `instagramUrl`에서 바꿉니다 (6장).
 
